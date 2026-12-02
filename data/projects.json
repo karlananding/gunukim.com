@@ -1,0 +1,119 @@
+[
+  {
+    "id": "statement-lens",
+    "title": "Statement Lens",
+    "status": "Live",
+    "tagline": "AI-powered financial statement parser and 1-page audit dashboard with zero-storage browser privacy.",
+    "liveUrl": "https://statementlens.gunukim.com",
+    "githubUrl": "https://github.com/karlananding",
+    "problemSolved": "Manual reconciliation of multi-bank credit card statements and expense logs is slow and error-prone. Built to help operations and finance teams spot high-value transactions ($300+) and duplicate charges in seconds without uploading sensitive PII to external servers.",
+    "designIntent": "Combines a zero-storage browser architecture, predictive 1/N progress pacing, and interactive donut-chart filtering with merchant-grouped Summary views so hiring managers and analysts can evaluate real-world AI workflow design risk-free.",
+    "keyFeatures": [
+      "Consistent multi-bank statement parsing powered by Gemini Structured Outputs",
+      "Automated anomaly flagging for high-value ($300+) and duplicate merchant/amount charges",
+      "Interactive category donut-chart filtering and merchant-grouped Summary aggregation",
+      "Built-in sample statement data and print-optimized 1-page PDF audit report"
+    ],
+    "techStack": [
+      "Gemini 3.8 Flash",
+      "Claude Code",
+      "Vite + React",
+      "Vercel"
+    ],
+    "competencies": [
+      "Predictive UX Pacing (1/N Progress)",
+      "Zero-Storage Browser Privacy & PII Protection",
+      "Graceful Capacity & Error Handling",
+      "Interactive Visual Filtering & Merchant Aggregation",
+      "Print-Optimized Audit Reporting",
+      "Portfolio Legal & IP Governance"
+    ],
+    "recruiterTestGuide": [
+      "Open Statement Lens and click the Sample Statement option to test safely without uploading personal files.",
+      "Click segments on the Spending by Category donut chart to filter transactions dynamically.",
+      "Review the Suspicious / Flagged Transactions section for $300+ and duplicate alerts, then preview the 1-page PDF print layout."
+    ]
+  },
+  {
+    "id": "paradox-maker",
+    "title": "Paradox Maker",
+    "status": "Live",
+    "tagline": "Cross-domain AI brainstorming engine that collides distant concepts and verifies novelty via live Google Search.",
+    "liveUrl": "https://paradoxmaker.gunukim.com",
+    "githubUrl": "https://github.com/karlananding/Paradox-Maker",
+    "problemSolved": "Teams and business planners often get trapped inside industry conventions, producing incremental ideas. Paradox Maker systematically forces cross-domain collisions to uncover fresh business models and product angles.",
+    "designIntent": "Pairs controlled semantic distance and a creativity slider with live Google Search grounding—separating unbuilt breakthroughs from existing market concepts while resolving clean, direct source URLs.",
+    "keyFeatures": [
+      "Cross-Domain Paradox Generation with creativity slider and custom visual metaphor illustrations",
+      "Live Google Search grounding classifying ideas as 'No Direct Match' vs. 'Direct/Similar Match' with resolved destination URLs",
+      "One-click Copy Idea formatting titles, rationale, and verified links to clipboard with zero extra token cost"
+    ],
+    "techStack": [
+      "Gemini API + Search Grounding",
+      "Claude Code",
+      "Next.js / React",
+      "Vercel"
+    ],
+    "competencies": [
+      "Semantic Distance & Prompt Engineering",
+      "Live Search Grounding & URL Resolution",
+      "API Token Optimization & Rate Limiting",
+      "Anti-Scraping & IP Governance"
+    ],
+    "recruiterTestGuide": [
+      "Select a starter prompt (e.g., 'Computing' or 'Quadratic Formula') or enter any industry keyword.",
+      "Adjust the Creativity slider and generate 3 paradox cards (2 unbuilt breakthroughs + 1 grounded existing concept).",
+      "Inspect the direct source links and test the one-click Copy Idea button."
+    ]
+  },
+  {
+    "id": "automation-helper",
+    "title": "Automation Helper",
+    "status": "In Development (Dec 2026 – Jan 2027)",
+    "tagline": "Workflow diagnostic assistant that maps manual business processes to practical AI tools and implementation steps.",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/karlananding",
+    "problemSolved": "Non-technical teams know they should use AI, but struggle to identify which step of a workflow to automate and which tool fits best.",
+    "designIntent": "Translates Gunu's hands-on SOP mapping method into an interactive tool that breaks down repetitive office routines and recommends step-by-step AI toolchains.",
+    "keyFeatures": [
+      "Step-by-step workflow bottleneck breakdown",
+      "Targeted AI tool recommendations mapped to specific process stages",
+      "ROI and time-savings estimation checklist"
+    ],
+    "techStack": [
+      "Gemini API",
+      "Claude Code",
+      "Next.js"
+    ],
+    "competencies": [
+      "Process Mapping & SOP Design",
+      "AI Tool Selection & Workflow Architecture"
+    ],
+    "recruiterTestGuide": []
+  },
+  {
+    "id": "script-summary",
+    "title": "Script Summary",
+    "status": "In Development (Dec 2026 – Jan 2027)",
+    "tagline": "Meeting transcript analyzer that extracts structured executive summaries, owners, action items, and due dates.",
+    "liveUrl": "",
+    "githubUrl": "https://github.com/karlananding",
+    "problemSolved": "Long client and Zoom meeting transcripts often bury critical commitments and deadlines in unstructured conversation.",
+    "designIntent": "Enforces structured accountability by converting raw meeting transcripts into scannable action-item tables with clear owners and due dates.",
+    "keyFeatures": [
+      "Transcript ingestion for Zoom and client meetings",
+      "Automated extraction of key decisions, action items, owners, and due dates",
+      "Clean export format ready for team follow-up"
+    ],
+    "techStack": [
+      "Gemini Structured Outputs",
+      "Claude Code",
+      "Next.js"
+    ],
+    "competencies": [
+      "Structured Output Extraction",
+      "Cross-Functional Accountability Tracking"
+    ],
+    "recruiterTestGuide": []
+  }
+]

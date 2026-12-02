@@ -1,0 +1,271 @@
+"use client";
+
+import { Bot, LoaderCircle, RotateCcw, Send } from "lucide-react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+
+type Msg = { role: "user" | "assistant"; content: string };
+
+const MAX_CHARS = 2000;
+const MAX_HISTORY = 20;
+
+const SUGGESTIONS = [
+  "What operational results has Gunu delivered?",
+  "Walk me through Statement Lens.",
+  "How does Gunu handle mistakes and feedback?",
+  "Gunu 님의 강점은 무엇인가요?",
+];
+
+const GREETING: Msg = {
+  role: "assistant",
+  content:
+    "Hi! I'm Gunu Kim's AI portfolio assistant. Ask me about his operations experience, metrics, or AI projects like Statement Lens and Paradox Maker. (한국어로 질문하셔도 됩니다.)",
+};
+
+/** Minimal, safe inline formatting: **bold**, `code`, and bare https links. */
+function renderInline(text: string): ReactNode[] {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|https?:\/\/[^\s)]+)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
+      return <strong key={i} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code key={i} className="rounded border border-border bg-card px-1 font-mono text-xs text-foreground">
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    if (/^https?:\/\//.test(part)) {
+      const url = part.replace(/[.,;:]+$/, "");
+      const trail = part.slice(url.length);
+      return (
+        <Fragment key={i}>
+          <a
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="break-all font-medium text-accent underline underline-offset-2 hover:text-accent-ink"
+          >
+            {url}
+          </a>
+          {trail}
+        </Fragment>
+      );
+    }
+    return <Fragment key={i}>{part}</Fragment>;
+  });
+}
+
+function Formatted({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("\n").map((line, i) => {
+        const bullet = line.match(/^\s*[-*•]\s+(.*)$/);
+        const heading = line.match(/^#{1,6}\s+(.*)$/);
+        if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) return <hr key={i} className="my-2 border-border" />;
+        if (bullet) {
+          return (
+            <div key={i} className="flex gap-2 pl-1">
+              <span aria-hidden className="text-accent">•</span>
+              <span>{renderInline(bullet[1])}</span>
+            </div>
+          );
+        }
+        if (heading) return <p key={i} className="font-semibold">{renderInline(heading[1])}</p>;
+        if (!line.trim()) return <div key={i} className="h-2" />;
+        return <p key={i}>{renderInline(line)}</p>;
+      })}
+    </>
+  );
+}
+
+/** Always-open AI assistant panel. Fills its container's height. */
+export default function ChatPanel({ className = "" }: { className?: string }) {
+  const [messages, setMessages] = useState<Msg[]>([GREETING]);
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
+  }, [messages, error]);
+
+  async function send(text: string) {
+    const content = text.trim().slice(0, MAX_CHARS);
+    if (!content || loading) return;
+
+    setError(null);
+    setInput("");
+    const next: Msg[] = [...messages, { role: "user", content }];
+    setMessages([...next, { role: "assistant", content: "" }]);
+    setLoading(true);
+
+    // Send history without the static greeting, capped to the server limit.
+    const payload = next.filter((m) => m !== GREETING).slice(-MAX_HISTORY);
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: payload }),
+      });
+
+      if (!res.ok || !res.body) {
+        let msg = "Something went wrong. Please try again.";
+        try {
+          const data = (await res.json()) as { error?: string };
+          if (data.error) msg = data.error;
+        } catch {}
+        if (res.status === 429) {
+          const wait = res.headers.get("Retry-After");
+          msg = `You're sending messages quickly — please wait${wait ? ` ${wait}s` : " a moment"} and try again.`;
+        }
+        throw new Error(msg);
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let acc = "";
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        acc += decoder.decode(value, { stream: true });
+        setMessages([...next, { role: "assistant", content: acc }]);
+      }
+      if (!acc.trim()) throw new Error("The assistant returned an empty response. Please try again.");
+    } catch (err) {
+      setMessages(next);
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function reset() {
+    setMessages([GREETING]);
+    setError(null);
+    setInput("");
+  }
+
+  const showSuggestions = messages.length === 1 && !loading;
+
+  return (
+    <section
+      id="assistant"
+      aria-label="Gunu Kim AI portfolio assistant"
+      className={`flex min-h-0 scroll-mt-20 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm ${className}`}
+    >
+      {/* Header */}
+      <div className="flex items-center gap-3 border-b border-border px-4 py-3">
+        <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent-ink">
+          <Bot className="size-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+            AI Portfolio Assistant
+            <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-ink">
+              <span className="size-1.5 rounded-full bg-accent-bright" /> Online
+            </span>
+          </p>
+          <p className="truncate text-xs text-muted">Grounded in Gunu Kim&apos;s resume &amp; projects</p>
+        </div>
+        {messages.length > 1 && (
+          <button
+            type="button"
+            onClick={reset}
+            disabled={loading}
+            aria-label="Start a new conversation"
+            title="New conversation"
+            className="rounded-lg p-2 text-muted hover:bg-subtle hover:text-foreground disabled:opacity-40"
+          >
+            <RotateCcw className="size-4" />
+          </button>
+        )}
+      </div>
+
+      {/* Scrollable history */}
+      <div
+        ref={scrollRef}
+        className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4 text-sm"
+        aria-live="polite"
+      >
+        {messages.map((m, i) => (
+          <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
+            <div
+              className={`max-w-[88%] space-y-1 rounded-2xl px-3.5 py-2.5 leading-relaxed ${
+                m.role === "user"
+                  ? "rounded-br-md bg-ink text-white"
+                  : "rounded-bl-md border border-border bg-subtle text-foreground"
+              }`}
+            >
+              {m.content ? (
+                m.role === "user" ? (
+                  <p className="whitespace-pre-wrap">{m.content}</p>
+                ) : (
+                  <Formatted text={m.content} />
+                )
+              ) : (
+                <LoaderCircle className="size-4 animate-spin text-accent" aria-label="Thinking" />
+              )}
+            </div>
+          </div>
+        ))}
+
+        {error && (
+          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+            {error}
+          </p>
+        )}
+      </div>
+
+      {/* Starter prompts (pinned above input) */}
+      {showSuggestions && (
+        <div className="flex flex-wrap gap-2 border-t border-border bg-background px-4 py-3">
+          {SUGGESTIONS.map((s) => (
+            <button
+              key={s}
+              type="button"
+              onClick={() => send(s)}
+              className="rounded-full border border-border bg-card px-3 py-1.5 text-left text-xs text-muted shadow-sm transition hover:border-accent-bright hover:bg-accent-soft hover:text-accent-ink"
+            >
+              {s}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Pinned input */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          send(input);
+        }}
+        className="flex items-end gap-2 border-t border-border bg-card p-3"
+      >
+        <textarea
+          value={input}
+          onChange={(e) => setInput(e.target.value.slice(0, MAX_CHARS))}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
+              e.preventDefault();
+              send(input);
+            }
+          }}
+          rows={1}
+          placeholder="Ask about experience, metrics, projects…"
+          aria-label="Message"
+          className="max-h-32 min-h-10 flex-1 resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-stone-500 outline-none focus:border-accent-bright focus:ring-2 focus:ring-accent-soft"
+        />
+        <button
+          type="submit"
+          disabled={loading || !input.trim()}
+          aria-label="Send message"
+          className="inline-flex size-10 items-center justify-center rounded-xl bg-accent text-white shadow-sm hover:bg-accent-ink disabled:opacity-40"
+        >
+          {loading ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
+        </button>
+      </form>
+    </section>
+  );
+}
