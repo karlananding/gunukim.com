@@ -16,7 +16,7 @@ import {
   Workflow,
 } from "lucide-react";
 import LiveAppPreview from "@/components/LiveAppPreview";
-import { CaseStudyButton, TrySidebarButton } from "@/components/ProjectActions";
+import { TrySidebarButton } from "@/components/ProjectActions";
 import SelfHostedSnapshot from "@/components/SelfHostedSnapshot";
 import { isEmbeddable } from "@/lib/embed-check";
 import { projects, type Project } from "@/lib/projects";
@@ -150,7 +150,7 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
         </ul>
       </div>
 
-      {p.recruiterTestGuide.length > 0 && !p.isSelfHosted && (
+      {p.recruiterTestGuide.length > 0 && (
         <details className="mt-4 rounded-xl border border-neutral-300 bg-background p-3 text-sm">
           <summary className="cursor-pointer font-medium text-neutral-950 marker:text-black">
             Try it in 60 seconds
@@ -169,18 +169,17 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
 
       <div className="mt-auto flex flex-wrap gap-3 pt-5">
         {p.isSelfHosted ? (
-          <>
-            <TrySidebarButton className={btnPrimary} />
-            <CaseStudyButton project={p} className={btnSecondary} />
-          </>
+          <TrySidebarButton className={btnPrimary} />
         ) : (
-          <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-            Launch app <ExternalLink className="size-4" />
-          </a>
+          <>
+            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+              Launch app <ExternalLink className="size-4" />
+            </a>
+            <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+              <Code className="size-4" /> Source
+            </a>
+          </>
         )}
-        <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
-          <Code className="size-4" /> Source
-        </a>
       </div>
     </article>
   );

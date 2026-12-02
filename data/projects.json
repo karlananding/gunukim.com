@@ -68,7 +68,7 @@
   },
   {
     "id": "gunukim-hub",
-    "title": "gunukim.com — AI Portfolio Hub & RAG Assistant",
+    "title": "AI Assistant Chatbot",
     "status": "Live",
     "isSelfHosted": true,
     "tagline": "Centralized executive portfolio hub with a grounded, security-hardened Gemini AI assistant.",
