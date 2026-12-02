@@ -216,9 +216,20 @@ export default async function Home() {
                 warehouse coordination — now turning everyday operational bottlenecks into auditable AI tools with
                 Gemini, Claude Code, and Next.js.
               </p>
-              <div className="mt-7 flex flex-wrap gap-3">
+              <p className="mt-4 inline-flex items-center gap-2 text-black">
+                <Mail className="size-4 shrink-0" aria-hidden />
+                <span className="sr-only">Email: </span>
+                <span className="font-medium select-all">{EMAIL}</span>
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
                 <a href={RESUME_PDF} download className={btnPrimary}>
                   <Download className="size-4" /> Download resume (PDF)
+                </a>
+                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+                  <ExternalLink className="size-4" /> LinkedIn
+                </a>
+                <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
+                  <Code className="size-4" /> GitHub
                 </a>
                 <a href="#live-apps" className={btnSecondary}>
                   See live apps <ArrowRight className="size-4" />
@@ -336,26 +347,6 @@ export default async function Home() {
                     <p className="mt-1 text-sm text-neutral-900">{body}</p>
                   </div>
                 ))}
-              </div>
-            </section>
-
-            {/* Contact */}
-            <section id="contact" className={`${card} scroll-mt-24 p-6 sm:p-10`}>
-              <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">Let&apos;s talk</h2>
-              <p className="mt-2 max-w-2xl text-neutral-900">
-                Hiring for operations, business development, or AI operations? Reach out directly — or ask the AI
-                assistant anything about my background.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <a href={`mailto:${EMAIL}`} className={btnPrimary}>
-                  <Mail className="size-4" /> {EMAIL}
-                </a>
-                <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
-                  <ExternalLink className="size-4" /> LinkedIn
-                </a>
-                <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
-                  <Code className="size-4" /> GitHub
-                </a>
               </div>
             </section>
 

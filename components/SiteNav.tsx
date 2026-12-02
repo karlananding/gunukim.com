@@ -8,7 +8,6 @@ const LINKS = [
   { href: "/#live-apps", label: "Live Apps" },
   { href: "/#experience", label: "Experience" },
   { href: "/#playbook", label: "Playbook" },
-  { href: "/#contact", label: "Contact" },
 ];
 
 const linkCls =
