@@ -16,6 +16,8 @@ import {
   Workflow,
 } from "lucide-react";
 import ChatPanel from "@/components/chat-panel";
+import LiveAppPreview from "@/components/LiveAppPreview";
+import { isEmbeddable } from "@/lib/embed-check";
 import { projects, type Project } from "@/lib/projects";
 
 const RESUME_PDF = "/Gunu_Kim_Resume.pdf";
@@ -112,7 +114,7 @@ function TechTags({ items }: { items: string[] }) {
   );
 }
 
-function LiveAppCard({ p }: { p: Project }) {
+function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
   return (
     <article className={`${card} flex flex-col p-6`}>
       <div className="flex items-start justify-between gap-3">
@@ -122,6 +124,10 @@ function LiveAppCard({ p }: { p: Project }) {
         </span>
       </div>
       <p className="mt-2 text-sm text-neutral-900">{p.tagline}</p>
+
+      <div className="mt-4">
+        <LiveAppPreview project={p} embeddable={embeddable} />
+      </div>
 
       <div className="mt-4 space-y-3 text-sm text-neutral-950">
         <p>
@@ -192,7 +198,9 @@ function PipelineCard({ p }: { p: Project }) {
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const embeddable = await Promise.all(liveApps.map((p) => isEmbeddable(p.liveUrl)));
+
   return (
     <>
       <header className="sticky top-0 z-30 border-b border-neutral-300 bg-background/90 backdrop-blur">
@@ -262,8 +270,8 @@ export default function Home() {
                 subtitle="Practical AI tools built from real operations problems — each includes safe sample data."
               />
               <div className="grid gap-6 2xl:grid-cols-2">
-                {liveApps.map((p) => (
-                  <LiveAppCard key={p.id} p={p} />
+                {liveApps.map((p, i) => (
+                  <LiveAppCard key={p.id} p={p} embeddable={embeddable[i]} />
                 ))}
               </div>
             </section>
