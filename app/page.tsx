@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Workflow,
 } from "lucide-react";
-import ExpandableProblem from "@/components/ExpandableProblem";
+import ProjectDetails from "@/components/ProjectDetails";
 import LiveAppPreview from "@/components/LiveAppPreview";
 import { TrySidebarButton } from "@/components/ProjectActions";
 import SelfHostedSnapshot from "@/components/SelfHostedSnapshot";
@@ -136,36 +136,7 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
         )}
       </div>
 
-      <div className="mt-4 space-y-3 text-sm text-neutral-950">
-        <ExpandableProblem text={p.problemSolved} />
-        <ul className="space-y-1.5 text-neutral-900">
-          {p.keyFeatures.map((f) => (
-            <li key={f} className="flex gap-2">
-              <span aria-hidden className="text-accent">•</span>
-              <span>{f}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {p.recruiterTestGuide.length > 0 && (
-        <details className="mt-4 rounded-xl border border-neutral-300 bg-background p-3 text-sm">
-          <summary className="cursor-pointer font-medium text-neutral-950 marker:text-black">
-            Try it in 60 seconds
-          </summary>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-neutral-900 marker:text-black">
-            {p.recruiterTestGuide.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        </details>
-      )}
-
-      <div className="mt-4">
-        <TechTags items={p.techStack} />
-      </div>
-
-      <div className="mt-auto flex flex-wrap gap-3 pt-5">
+      <div className="mt-5 flex flex-wrap gap-3">
         {p.isSelfHosted ? (
           <TrySidebarButton className={btnPrimary} />
         ) : (
@@ -179,6 +150,56 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
           </>
         )}
       </div>
+
+      <ProjectDetails>
+        <p>
+          <span className="font-semibold text-black">Problem: </span>
+          {p.problemSolved}
+        </p>
+
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Key features</h4>
+          <ul className="mt-2 space-y-1.5 text-neutral-900">
+            {p.keyFeatures.map((f) => (
+              <li key={f} className="flex gap-2">
+                <span aria-hidden className="text-accent">•</span>
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Tech stack</h4>
+          <div className="mt-2">
+            <TechTags items={p.techStack} />
+          </div>
+        </div>
+
+        {p.competencies.length > 0 && (
+          <div>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Competencies</h4>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {p.competencies.map((c) => (
+                <span key={c} className="rounded-full border border-neutral-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-black">
+                  {c}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {p.recruiterTestGuide.length > 0 && (
+          <div className="rounded-xl border border-neutral-300 bg-background p-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Try it in 60 seconds</h4>
+            <ol className="mt-2 list-decimal space-y-1 pl-5 text-neutral-900 marker:text-black">
+              {p.recruiterTestGuide.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </ProjectDetails>
     </article>
   );
 }
