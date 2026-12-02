@@ -114,16 +114,7 @@ export default function WorkHacksSection({ hacks }: { hacks: WorkHack[] }) {
   }
 
   return (
-    <section className="space-y-6">
-      <div id="work-hacks" className="scroll-mt-24">
-        <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">
-          Work Hacks — Field-Tested Operating Principles
-        </h2>
-        <p className="mt-1.5 text-neutral-900">
-          {hacks.length} habits from years of running cross-functional operations. Tap a card to see the why and the how.
-        </p>
-      </div>
-
+    <section className="space-y-6" aria-label="Work hacks">
       <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter work hacks by category">
         {CATEGORIES.map((c) => {
           const active = filter === c;

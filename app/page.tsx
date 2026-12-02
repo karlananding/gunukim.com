@@ -7,7 +7,6 @@ import {
   ExternalLink,
   Gauge,
   GraduationCap,
-  Hammer,
   Languages,
   Mail,
   MapPin,
@@ -15,10 +14,7 @@ import {
   ShieldCheck,
   Workflow,
 } from "lucide-react";
-import ChatPanel from "@/components/chat-panel";
 import LiveAppPreview from "@/components/LiveAppPreview";
-import WorkHacksSection, { type WorkHack } from "@/components/WorkHacksSection";
-import workHacksData from "@/data/work_hacks.json";
 import { isEmbeddable } from "@/lib/embed-check";
 import { projects, type Project } from "@/lib/projects";
 
@@ -29,7 +25,6 @@ const LINKEDIN = "https://www.linkedin.com/in/gunu-kim-757a792aa";
 
 const liveApps = projects.filter((p) => p.liveUrl);
 const pipeline = projects.filter((p) => !p.liveUrl);
-const workHacks: WorkHack[] = workHacksData;
 
 const metrics = [
   { value: "20%", label: "Departmental task time reduced via AI-assisted automation" },
@@ -205,31 +200,7 @@ export default async function Home() {
   const embeddable = await Promise.all(liveApps.map((p) => isEmbeddable(p.liveUrl)));
 
   return (
-    <>
-      <header className="sticky top-0 z-30 border-b border-neutral-300 bg-background/90 backdrop-blur">
-        <nav className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3">
-          <a href="#top" className="font-semibold tracking-tight text-neutral-950">
-            gunukim<span className="text-amber-800">.com</span>
-          </a>
-          <div className="hidden gap-4 lg:gap-5 xl:gap-6 text-sm text-neutral-900 md:flex">
-            <a href="#assistant" className="hover:text-black hover:underline underline-offset-4">Ask AI</a>
-            <a href="#apps" className="hover:text-black hover:underline underline-offset-4">Live Apps</a>
-            <a href="#pipeline" className="hidden hover:text-black hover:underline underline-offset-4 xl:inline">Pipeline</a>
-            <a href="#experience" className="hover:text-black hover:underline underline-offset-4">Experience</a>
-            <a href="#playbook" className="hover:text-black hover:underline underline-offset-4">Playbook</a>
-            <a href="#work-hacks" className="hover:text-black hover:underline underline-offset-4">Work Hacks</a>
-            <a href="#contact" className="hover:text-black hover:underline underline-offset-4">Contact</a>
-          </div>
-          <a href={RESUME_PDF} download className={btnSecondary.replace("py-2.5", "py-1.5")}>
-            <Download className="size-4" /> Resume
-          </a>
-        </nav>
-      </header>
-
-      <div id="top" className="mx-auto w-full max-w-[1440px] flex-1 px-5 py-6">
-        <div className="grid gap-8 lg:grid-cols-12">
-          {/* Left: portfolio content */}
-          <main className="min-w-0 space-y-14 lg:col-span-7 xl:col-span-8">
+    <div className="space-y-14">
             {/* Hero */}
             <section className={`${card} p-6 sm:p-10`}>
               <p className="inline-flex flex-wrap items-center gap-1.5 text-sm text-neutral-800">
@@ -249,7 +220,7 @@ export default async function Home() {
                 <a href={RESUME_PDF} download className={btnPrimary}>
                   <Download className="size-4" /> Download resume (PDF)
                 </a>
-                <a href="#apps" className={btnSecondary}>
+                <a href="#live-apps" className={btnSecondary}>
                   See live apps <ArrowRight className="size-4" />
                 </a>
                 <a href="#assistant" className={`${btnSecondary} lg:hidden`}>
@@ -270,7 +241,7 @@ export default async function Home() {
             {/* Featured live apps */}
             <section className="space-y-6">
               <SectionHeading
-                id="apps"
+                id="live-apps"
                 title="Featured Live Apps"
                 subtitle="Practical AI tools built from real operations problems — each includes safe sample data."
               />
@@ -368,9 +339,6 @@ export default async function Home() {
               </div>
             </section>
 
-            {/* Work Hacks */}
-            <WorkHacksSection hacks={workHacks} />
-
             {/* Contact */}
             <section id="contact" className={`${card} scroll-mt-24 p-6 sm:p-10`}>
               <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">Let&apos;s talk</h2>
@@ -391,19 +359,6 @@ export default async function Home() {
               </div>
             </section>
 
-            <footer className="flex items-center gap-2 border-t border-neutral-300 pt-6 pb-2 text-sm text-neutral-800">
-              <Hammer className="size-4 text-accent" /> © 2026 Gunu Kim · Built with Next.js, Gemini &amp; Claude Code
-            </footer>
-          </main>
-
-          {/* Right: always-open AI assistant (sticky on desktop, inline on mobile) */}
-          <aside className="min-w-0 lg:col-span-5 xl:col-span-4">
-            <div className="h-[640px] max-h-[85vh] lg:sticky lg:top-20 lg:h-[calc(100vh-6.5rem)] lg:max-h-none">
-              <ChatPanel className="h-full" />
-            </div>
-          </aside>
-        </div>
-      </div>
-    </>
+    </div>
   );
 }
