@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Workflow,
 } from "lucide-react";
+import ExpandableProblem from "@/components/ExpandableProblem";
 import LiveAppPreview from "@/components/LiveAppPreview";
 import { TrySidebarButton } from "@/components/ProjectActions";
 import SelfHostedSnapshot from "@/components/SelfHostedSnapshot";
@@ -136,10 +137,7 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
       </div>
 
       <div className="mt-4 space-y-3 text-sm text-neutral-950">
-        <p>
-          <span className="font-semibold">Problem: </span>
-          {p.problemSolved}
-        </p>
+        <ExpandableProblem text={p.problemSolved} />
         <ul className="space-y-1.5 text-neutral-900">
           {p.keyFeatures.map((f) => (
             <li key={f} className="flex gap-2">
@@ -277,7 +275,7 @@ export default async function Home() {
                 title="AI Projects"
                 subtitle="Practical AI tools independently designed and built by Gunu Kim for this portfolio — inspired by real operational bottlenecks, with safe sample data included."
               />
-              <div className="grid gap-6 2xl:grid-cols-2">
+              <div className="grid items-start gap-6 2xl:grid-cols-2">
                 {liveApps.map((p, i) => (
                   <LiveAppCard key={p.id} p={p} embeddable={embeddable[i]} />
                 ))}
