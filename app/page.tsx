@@ -17,6 +17,8 @@ import {
 } from "lucide-react";
 import ChatPanel from "@/components/chat-panel";
 import LiveAppPreview from "@/components/LiveAppPreview";
+import WorkHacksSection, { type WorkHack } from "@/components/WorkHacksSection";
+import workHacksData from "@/data/work_hacks.json";
 import { isEmbeddable } from "@/lib/embed-check";
 import { projects, type Project } from "@/lib/projects";
 
@@ -27,6 +29,7 @@ const LINKEDIN = "https://www.linkedin.com/in/gunu-kim-757a792aa";
 
 const liveApps = projects.filter((p) => p.liveUrl);
 const pipeline = projects.filter((p) => !p.liveUrl);
+const workHacks: WorkHack[] = workHacksData;
 
 const metrics = [
   { value: "20%", label: "Departmental task time reduced via AI-assisted automation" },
@@ -208,11 +211,13 @@ export default async function Home() {
           <a href="#top" className="font-semibold tracking-tight text-neutral-950">
             gunukim<span className="text-amber-800">.com</span>
           </a>
-          <div className="hidden gap-6 text-sm text-neutral-900 md:flex">
+          <div className="hidden gap-4 lg:gap-5 xl:gap-6 text-sm text-neutral-900 md:flex">
+            <a href="#assistant" className="hover:text-black hover:underline underline-offset-4">Ask AI</a>
             <a href="#apps" className="hover:text-black hover:underline underline-offset-4">Live Apps</a>
-            <a href="#pipeline" className="hover:text-black hover:underline underline-offset-4">Pipeline</a>
+            <a href="#pipeline" className="hidden hover:text-black hover:underline underline-offset-4 xl:inline">Pipeline</a>
             <a href="#experience" className="hover:text-black hover:underline underline-offset-4">Experience</a>
             <a href="#playbook" className="hover:text-black hover:underline underline-offset-4">Playbook</a>
+            <a href="#work-hacks" className="hover:text-black hover:underline underline-offset-4">Work Hacks</a>
             <a href="#contact" className="hover:text-black hover:underline underline-offset-4">Contact</a>
           </div>
           <a href={RESUME_PDF} download className={btnSecondary.replace("py-2.5", "py-1.5")}>
@@ -362,6 +367,9 @@ export default async function Home() {
                 ))}
               </div>
             </section>
+
+            {/* Work Hacks */}
+            <WorkHacksSection hacks={workHacks} />
 
             {/* Contact */}
             <section id="contact" className={`${card} scroll-mt-24 p-6 sm:p-10`}>

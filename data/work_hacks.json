@@ -1,0 +1,262 @@
+[
+  {
+    "id": "hack-01",
+    "category": "Fundamentals",
+    "title": "Build the Core Trio: Body, Energy, and Mind",
+    "description": "Sustainable high performance depends on three connected pillars: physical health, mental clarity, and focused energy.",
+    "tips": [
+      "Protect your sleep and physical baseline—when one pillar drops, judgment and execution drop with it.",
+      "Manage your energy just as intentionally as your calendar during busy sprints."
+    ]
+  },
+  {
+    "id": "hack-02",
+    "category": "Fundamentals",
+    "title": "Say 'Thank You' Instead of 'I'm Sorry'",
+    "description": "Over-apologizing for minor feedback puts you on the defensive. Leading with gratitude turns corrections into shared momentum.",
+    "tips": [
+      "Save 'I'm sorry' for genuine mistakes that impact others or repeated oversights.",
+      "When someone catches a detail or gives advice, say: 'Thanks for catching that—appreciate the heads-up.' People love knowing they helped."
+    ]
+  },
+  {
+    "id": "hack-03",
+    "category": "Fundamentals",
+    "title": "Know When to Ask First vs. Act First",
+    "description": "Reading whether a task needs upfront sign-off or immediate execution keeps workflows moving without creating bottlenecks.",
+    "tips": [
+      "'Should I do this?' (High impact / changes shared systems) → Pause and confirm first.",
+      "'Does this need to get done?' (Routine / low risk) → Execute cleanly first, then report back."
+    ]
+  },
+  {
+    "id": "hack-04",
+    "category": "Fundamentals",
+    "title": "Master the Existing System Before Changing It",
+    "description": "Legacy workflows often look messy at first glance, yet they usually exist to prevent hidden operational edge cases.",
+    "tips": [
+      "Follow the established process 100% first until you understand every downstream dependency.",
+      "Once you've earned trust and spotted true bottlenecks, pitch upgrades with clear data and team buy-in."
+    ]
+  },
+  {
+    "id": "hack-05",
+    "category": "Fundamentals",
+    "title": "Cross-Train Across Every Department",
+    "description": "Learning how Sales, Purchasing, Accounting, and Warehouse connect gives you end-to-end visibility few specialists ever see.",
+    "tips": [
+      "Take initiative to learn adjacent workflows—context from other teams helps you spot root causes twice as fast.",
+      "The person who understands the whole pipeline becomes indispensable to leadership."
+    ]
+  },
+  {
+    "id": "hack-06",
+    "category": "Fundamentals",
+    "title": "Ask Smart, Pre-Researched Questions",
+    "description": "Respect your teammates' focus by doing basic homework before asking for answers.",
+    "tips": [
+      "Batch non-urgent questions into a single check-in instead of interrupting every few minutes.",
+      "Bring a proposed answer: 'I checked X and think Y makes sense—does that match how we handle this?'"
+    ]
+  },
+  {
+    "id": "hack-07",
+    "category": "Fundamentals",
+    "title": "Treat First-Time Mistakes as Data, Not Failure",
+    "description": "Making a mistake once while learning is normal; repeating the exact same mistake means your personal system failed.",
+    "tips": [
+      "1st mistake: Discovery—document what happened and why.",
+      "2nd/3rd repeat: Preventable—build a checklist or verification step so it never happens again."
+    ]
+  },
+  {
+    "id": "hack-08",
+    "category": "Fundamentals",
+    "title": "Take Notes, Then Process Them Into an SOP",
+    "description": "Never trust raw memory for multi-step operations. Real retention happens when you refine your notes a second time.",
+    "tips": [
+      "Capture raw steps while learning, then rewrite them into a clean checklist with screenshots.",
+      "Keep a personal 'Error & Fix Log'—reviewing past edge cases turns daily tasks into muscle memory."
+    ]
+  },
+  {
+    "id": "hack-09",
+    "category": "Fundamentals",
+    "title": "Know Your Capabilities & Pitch Alternatives",
+    "description": "Being honest about what you can and cannot execute safely builds far more trust than overpromising.",
+    "tips": [
+      "If a high-stakes task falls outside your current skill set, flag the risk upfront and suggest a safer alternative.",
+      "Follow up by building that capability so you're ready the next time it comes up."
+    ]
+  },
+  {
+    "id": "hack-10",
+    "category": "Fundamentals",
+    "title": "Judge by Firsthand Facts, Not Office Rumors",
+    "description": "Workplace narratives are often filtered through personal bias—verify things directly before forming opinions.",
+    "tips": [
+      "When someone vents about a teammate, listen politely without jumping on the bandwagon.",
+      "Base your working relationships on direct observation, follow-through, and results."
+    ]
+  },
+  {
+    "id": "hack-11",
+    "category": "Fundamentals",
+    "title": "Lead by Example Before Setting Standards",
+    "description": "Credibility comes from holding yourself to a higher standard than anyone else on the team.",
+    "tips": [
+      "Be strict with your own habits (punctuality, accountability) and fair with your teammates.",
+      "Consistent execution earns respect faster than any job title."
+    ]
+  },
+  {
+    "id": "hack-12",
+    "category": "Problem Solving",
+    "title": "Define 'Flexibility' in Writing",
+    "description": "When stakeholders ask you to 'be flexible' with standard rules, clarify the exact exception so accountability stays crystal clear.",
+    "tips": [
+      "Confirm gray-area approvals explicitly (e.g., 'Should we release this order despite the open balance?').",
+      "Leave a brief internal memo or approval note so decisions remain auditable later."
+    ]
+  },
+  {
+    "id": "hack-13",
+    "category": "Problem Solving",
+    "title": "Report Early—Always Bring a Solution",
+    "description": "Leaders hate late surprises, and they love teammates who bring actionable options instead of raw problems.",
+    "tips": [
+      "High-urgency / high-impact issues: Escalate immediately with clear facts.",
+      "Standard issues: Diagnose the root cause, prepare 1–2 practical fixes plus a prevention step, and present them together."
+    ]
+  },
+  {
+    "id": "hack-14",
+    "category": "Problem Solving",
+    "title": "De-Escalate Friction with Alignment",
+    "description": "Most workplace tension comes from mismatched expectations rather than bad intent.",
+    "tips": [
+      "Let emotions cool before debating; listen first to understand what outcome the other person expected.",
+      "Align on the shared standard ('I approached it via A, while you expected B—let's lock in the rule for next time')."
+    ]
+  },
+  {
+    "id": "hack-15",
+    "category": "Problem Solving",
+    "title": "Win Over Tough Stakeholders with Sincere Respect",
+    "description": "Even the strictest colleagues soften when they feel genuinely appreciated for what they know.",
+    "tips": [
+      "Spot what even tough teammates do well, learn from it, and thank them specifically.",
+      "Small, thoughtful gestures—a quick coffee or genuine credit—build durable cross-team trust."
+    ]
+  },
+  {
+    "id": "hack-16",
+    "category": "Boundaries & Resilience",
+    "title": "Set Clear, Calm Professional Boundaries",
+    "description": "Being helpful shouldn't mean absorbing unreasonable demands or disrespectful behavior.",
+    "tips": [
+      "Address boundary crossings calmly, directly, and early—state clearly what works and what doesn't.",
+      "Once expectations are clearly communicated, protect your focus without second-guessing yourself."
+    ]
+  },
+  {
+    "id": "hack-17",
+    "category": "Boundaries & Resilience",
+    "title": "Understand Reciprocity & Relative Value",
+    "description": "What takes you five minutes of effort can save another team hours—invest that leverage thoughtfully.",
+    "tips": [
+      "Share bandwidth generously with high-trust, high-ownership teammates and leaders.",
+      "Avoid becoming a 'human search engine' for people who refuse to check basic notes first."
+    ]
+  },
+  {
+    "id": "hack-18",
+    "category": "Boundaries & Resilience",
+    "title": "Speak Up Early When Bandwidth Hits Capacity",
+    "description": "If workload spikes beyond capacity, staying silent until deadlines slip hurts both you and the business.",
+    "tips": [
+      "Once you've proven your output, communicate capacity limits early with clear workload data.",
+      "Build realistic buffers into timelines so quality never gets sacrificed."
+    ]
+  },
+  {
+    "id": "hack-19",
+    "category": "Boundaries & Resilience",
+    "title": "Chase Alignment Over Mythical Perfection",
+    "description": "Perfection is subjective; real excellence means aligning your work with what decision-makers actually need.",
+    "tips": [
+      "Anticipate what leadership will ask next and include those answers upfront.",
+      "Treat feedback loops as calibration rather than personal criticism."
+    ]
+  },
+  {
+    "id": "hack-20",
+    "category": "Impact & Visibility",
+    "title": "Make Your Impact Visible Naturally",
+    "description": "Great work doesn't always speak for itself in busy organizations—structured updates keep leaders informed without bragging.",
+    "tips": [
+      "Use a clean 2-step cadence: a brief mid-point progress check-in and a concise final summary.",
+      "Add proactive insights ('While pulling this report, I also spotted X and flagged it here')."
+    ]
+  },
+  {
+    "id": "hack-21",
+    "category": "Impact & Visibility",
+    "title": "Have Your Team's Back",
+    "description": "Stepping in to smooth over a teammate's minor slip in public builds loyalty that pays back tenfold.",
+    "tips": [
+      "Keep group meetings solution-focused; handle minor coaching privately one-on-one.",
+      "Invest your trust in teammates who reciprocate accountability and mutual respect."
+    ]
+  },
+  {
+    "id": "hack-22",
+    "category": "Impact & Visibility",
+    "title": "Build Core, Hard-to-Replace Capabilities",
+    "description": "In an AI-accelerated workplace, routine tasks are easily commoditized—cross-functional problem solvers stay essential.",
+    "tips": [
+      "Step up to own the complex, high-leverage workflows others avoid.",
+      "Pair domain expertise with AI automation tools so you multiply output rather than just working longer hours."
+    ]
+  },
+  {
+    "id": "hack-23",
+    "category": "Impact & Visibility",
+    "title": "Commit to Outcomes ('I'll Get It Done Right')",
+    "description": "Effort matters, but leaders rely on operators who own the final result.",
+    "tips": [
+      "Instead of 'I'll try,' commit to clear deliverables and timelines—or negotiate scope upfront if constraints exist.",
+      "Consistent execution earns you the credibility to pitch creative improvements."
+    ]
+  },
+  {
+    "id": "hack-24",
+    "category": "Pacing & Mastery",
+    "title": "The 70–80% Pacing Rule ('Margin of Excellence')",
+    "description": "Running at 100% frantic speed narrows your vision and causes sloppy errors. Leaving a 20–30% buffer elevates quality.",
+    "tips": [
+      "Use your buffer to audit numbers, polish formatting, and catch edge cases before submitting.",
+      "Like a marathoner or boxer, controlled pacing delivers faster, cleaner results over the long haul."
+    ]
+  },
+  {
+    "id": "hack-25",
+    "category": "Pacing & Mastery",
+    "title": "Step Back Before High-Stakes Decisions",
+    "description": "Urgency creates tunnel vision. A short mental reset prevents costly operational mistakes.",
+    "tips": [
+      "Before finalizing major orders or policies, step away for 5 minutes, grab water, and review with fresh eyes.",
+      "Always get a second pair of eyes on high-impact numbers."
+    ]
+  },
+  {
+    "id": "hack-26",
+    "category": "Pacing & Mastery",
+    "title": "Compress Routine Work & Aim for True Mastery",
+    "description": "Surface 'knowing' lets you explain a task; true 'mastery' means executing it effortlessly and continuously optimizing it.",
+    "tips": [
+      "Audit recurring tasks monthly—use Excel formulas, pivot tables, and AI tools to turn multi-hour work into minutes.",
+      "Measure your growth against last month's version of yourself."
+    ]
+  }
+]
