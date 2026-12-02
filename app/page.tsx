@@ -5,12 +5,12 @@ import {
   Code,
   Download,
   ExternalLink,
-  Gauge,
   GraduationCap,
   Languages,
   Mail,
   MapPin,
   MessageCircle,
+  Network,
   ShieldCheck,
   Workflow,
 } from "lucide-react";
@@ -74,9 +74,9 @@ const playbook = [
     body: "Run legacy processes hands-on, document them in real time, then refine into step-by-step SOPs with visual checkpoints.",
   },
   {
-    icon: Gauge,
-    title: "The 70–80% pacing rule",
-    body: "Reserve 20–30% capacity for QA and edge-case review so results are polished and early, not rushed.",
+    icon: Network,
+    title: "End-to-end cross-functional visibility",
+    body: "Hands-on across Sales, Purchasing, A/R, and Warehouse: see both step-by-step execution and company-wide P&L bottlenecks, then reallocate saved time and budget into high-growth areas.",
   },
   {
     icon: Briefcase,

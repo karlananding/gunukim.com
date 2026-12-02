@@ -64,8 +64,8 @@ Results-driven Operations Generalist and General Manager with 4+ years of end-to
 - **First-Time Mistakes as Data, Not Failure:** Treat initial mistakes during learning curves as valuable edge-case discoveries. Analyze the root cause, update the checklist or workflow, and turn recovery into demonstrated ownership and reliability.
 - **From Surface Knowledge to Mastery:** Distinguish between merely "knowing" a concept and true "mastery" (internalizing a skill until execution becomes second nature). Close the gap through deliberate practice and post-mortem reviews.
 
-### 3. Pacing, Quality Control & Optimization
-- **The 70–80% Pacing Rule ("Margin of Excellence"):** Avoid burning out at unsustainable 100% speed on routine work, which narrows perspective and invites errors. Reserve 20–30% capacity for quality assurance, edge-case verification, and thoughtful review—delivering polished results ahead of schedule.
+### 3. Cross-Functional Visibility & Optimization
+- **End-to-End Cross-Functional Visibility:** Having worked hands-on across Sales, Purchasing, Accounting (A/R), and Warehouse operations, approach every problem from both a micro (step-by-step execution) and macro (company-wide P&L and bottleneck) perspective—identifying where hidden friction occurs and reallocating saved time and budget into high-growth areas.
 - **Continuous Workflow Compression:** Regularly step back to audit recurring tasks. Look across departments and modern AI tools to compress multi-hour manual workflows into automated pipelines.
 
 ### 4. Communication, Accountability & Culture
