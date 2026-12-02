@@ -8,11 +8,12 @@ type Msg = { role: "user" | "assistant"; content: string };
 const MAX_CHARS = 2000;
 const MAX_HISTORY = 20;
 
+/** Short button labels; clicking sends the full question. */
 const SUGGESTIONS = [
-  "What operational results has Gunu delivered?",
-  "Walk me through Statement Lens.",
-  "How does Gunu handle mistakes and feedback?",
-  "Gunu 님의 강점은 무엇인가요?",
+  { label: "20% time & 10% cost savings?", prompt: "How did Gunu reduce task time by 20% and labor costs by 10%?" },
+  { label: "Statement Lens overview", prompt: "Walk me through Statement Lens and its privacy design." },
+  { label: "Cross-team & SOP leadership", prompt: "How does Gunu handle cross-departmental workflows and SOPs?" },
+  { label: "Target roles & work style", prompt: "What roles and team culture is Gunu looking for?" },
 ];
 
 const GREETING: Msg = {
@@ -217,21 +218,22 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
         )}
       </div>
 
-      {/* Starter prompts: always visible, compact scrollable row pinned above the input */}
+      {/* Starter prompts: always visible 2×2 grid pinned above the input */}
       <div
         role="group"
         aria-label="Suggested questions"
-        className="flex shrink-0 gap-2 overflow-x-auto border-t border-neutral-300 bg-background px-4 py-2.5 [scrollbar-width:thin]"
+        className="grid shrink-0 grid-cols-2 gap-2 border-t border-neutral-300 bg-background px-4 py-2.5"
       >
         {SUGGESTIONS.map((s) => (
           <button
-            key={s}
+            key={s.label}
             type="button"
-            onClick={() => send(s)}
+            title={s.prompt}
+            onClick={() => send(s.prompt)}
             disabled={loading}
-            className="shrink-0 whitespace-nowrap rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-black shadow-sm transition hover:border-black hover:bg-amber-50 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:hover:border-neutral-300"
+            className="min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 py-2 text-left text-xs leading-snug font-medium text-black transition hover:border-black hover:bg-stone-100 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:hover:border-neutral-300"
           >
-            {s}
+            {s.label}
           </button>
         ))}
       </div>
