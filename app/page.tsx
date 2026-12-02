@@ -16,6 +16,7 @@ import {
   Workflow,
 } from "lucide-react";
 import ProjectDetails from "@/components/ProjectDetails";
+import SectionLink from "@/components/SectionLink";
 import LiveAppPreview from "@/components/LiveAppPreview";
 import { TrySidebarButton } from "@/components/ProjectActions";
 import SelfHostedSnapshot from "@/components/SelfHostedSnapshot";
@@ -96,9 +97,9 @@ const btnPrimary =
 const btnSecondary =
   "inline-flex items-center gap-2 rounded-xl border border-neutral-400 bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-sm hover:border-black hover:bg-amber-50";
 
-function SectionHeading({ id, title, subtitle }: { id?: string; title: string; subtitle?: string }) {
+function SectionHeading({ title, subtitle }: { title: string; subtitle?: string }) {
   return (
-    <div id={id} className="scroll-mt-24">
+    <div>
       <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">{title}</h2>
       {subtitle && <p className="mt-1.5 text-neutral-900">{subtitle}</p>}
     </div>
@@ -271,9 +272,9 @@ export default async function Home() {
                 <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
                   <Code className="size-4" /> GitHub
                 </a>
-                <a href="#ai-projects" className={btnSecondary}>
+                <SectionLink id="ai-projects" className={btnSecondary}>
                   Explore AI Projects <ArrowRight className="size-4" />
-                </a>
+                </SectionLink>
                 <a href="#assistant" className={`${btnSecondary} lg:hidden`}>
                   <MessageCircle className="size-4" /> Ask the AI assistant
                 </a>
@@ -290,9 +291,8 @@ export default async function Home() {
             </section>
 
             {/* AI projects */}
-            <section className="space-y-6">
+            <section id="ai-projects" className="scroll-mt-20 space-y-6">
               <SectionHeading
-                id="ai-projects"
                 title="AI Projects"
                 subtitle="Practical AI tools independently designed and built by Gunu Kim for this portfolio — inspired by real operational bottlenecks, with safe sample data included."
               />
@@ -305,8 +305,8 @@ export default async function Home() {
 
             {/* Pipeline */}
             {pipeline.length > 0 && (
-              <section className="space-y-6">
-                <SectionHeading id="pipeline" title="Upcoming Pipeline" subtitle="Currently in development." />
+              <section id="pipeline" className="scroll-mt-20 space-y-6">
+                <SectionHeading title="Upcoming Pipeline" subtitle="Currently in development." />
                 <div className="grid gap-4 md:grid-cols-2">
                   {pipeline.map((p) => (
                     <PipelineCard key={p.id} p={p} />
@@ -316,8 +316,8 @@ export default async function Home() {
             )}
 
             {/* Experience */}
-            <section className="space-y-6">
-              <SectionHeading id="experience" title="Career Experience" />
+            <section id="experience" className="scroll-mt-20 space-y-6">
+              <SectionHeading title="Career Experience" />
               <ol className={`${card} space-y-7 p-6 sm:p-8`}>
                 {experience.map((e) => (
                   <li key={e.role} className="relative border-l-2 border-accent-soft pl-5">
@@ -341,8 +341,8 @@ export default async function Home() {
             </section>
 
             {/* Certifications & education */}
-            <section className="space-y-6">
-              <SectionHeading id="certifications" title="Certifications & Education" />
+            <section id="certifications" className="scroll-mt-20 space-y-6">
+              <SectionHeading title="Certifications & Education" />
               <div className="grid gap-4 md:grid-cols-3">
                 <div className={`${card} p-5 text-sm`}>
                   <h3 className="flex items-center gap-2 font-semibold text-black">
@@ -371,9 +371,8 @@ export default async function Home() {
             </section>
 
             {/* Playbook */}
-            <section className="space-y-6">
+            <section id="playbook" className="scroll-mt-20 space-y-6">
               <SectionHeading
-                id="playbook"
                 title="Operational Playbook"
                 subtitle="How I approach problems, quality, and teams."
               />

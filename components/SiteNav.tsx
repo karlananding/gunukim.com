@@ -1,13 +1,14 @@
 import { Download } from "lucide-react";
 import Link from "next/link";
+import SectionLink from "@/components/SectionLink";
 
 const RESUME_PDF = "/Gunu_Kim_Resume.pdf";
 
-const LINKS = [
-  { href: "#assistant", label: "Ask AI" },
-  { href: "/#ai-projects", label: "AI Projects" },
-  { href: "/#experience", label: "Experience" },
-  { href: "/#playbook", label: "Playbook" },
+/** In-page sections on the home page; each smooth-scrolls to the top of the viewport. */
+const SECTIONS = [
+  { id: "ai-projects", label: "AI Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "playbook", label: "Playbook" },
 ];
 
 const linkCls =
@@ -25,18 +26,15 @@ export default function SiteNav() {
         </Link>
 
         <div className="hidden items-center gap-1 text-sm md:flex">
-          {LINKS.map((l) =>
-            // "#assistant" stays on the current page: the chat panel lives in the shared shell.
-            l.href.startsWith("#") ? (
-              <a key={l.href} href={l.href} className={linkCls}>
-                {l.label}
-              </a>
-            ) : (
-              <Link key={l.href} href={l.href} className={linkCls}>
-                {l.label}
-              </Link>
-            ),
-          )}
+          {/* "#assistant" stays on the current page: the chat panel lives in the shared shell. */}
+          <a href="#assistant" className={linkCls}>
+            Ask AI
+          </a>
+          {SECTIONS.map((s) => (
+            <SectionLink key={s.id} id={s.id} className={linkCls}>
+              {s.label}
+            </SectionLink>
+          ))}
         </div>
 
         <a
