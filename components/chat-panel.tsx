@@ -148,8 +148,6 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
     setInput("");
   }
 
-  const showSuggestions = messages.length === 1 && !loading;
-
   return (
     <section
       id="assistant"
@@ -219,21 +217,24 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
         )}
       </div>
 
-      {/* Starter prompts (pinned above input) */}
-      {showSuggestions && (
-        <div className="flex flex-wrap gap-2 border-t border-neutral-300 bg-background px-4 py-3">
-          {SUGGESTIONS.map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => send(s)}
-              className="rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-left text-xs font-medium text-black shadow-sm transition hover:border-black hover:bg-amber-50"
-            >
-              {s}
-            </button>
-          ))}
-        </div>
-      )}
+      {/* Starter prompts: always visible, compact scrollable row pinned above the input */}
+      <div
+        role="group"
+        aria-label="Suggested questions"
+        className="flex shrink-0 gap-2 overflow-x-auto border-t border-neutral-300 bg-background px-4 py-2.5 [scrollbar-width:thin]"
+      >
+        {SUGGESTIONS.map((s) => (
+          <button
+            key={s}
+            type="button"
+            onClick={() => send(s)}
+            disabled={loading}
+            className="shrink-0 whitespace-nowrap rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-black shadow-sm transition hover:border-black hover:bg-amber-50 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:hover:border-neutral-300"
+          >
+            {s}
+          </button>
+        ))}
+      </div>
 
       {/* Pinned input */}
       <form
