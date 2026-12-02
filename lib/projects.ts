@@ -6,6 +6,8 @@ export type Project = {
   status: string;
   tagline: string;
   liveUrl: string;
+  /** True for this site itself: render a static snapshot instead of an iframe of itself. */
+  isSelfHosted?: boolean;
   githubUrl: string;
   problemSolved: string;
   designIntent: string;

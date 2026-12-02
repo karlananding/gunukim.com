@@ -250,6 +250,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
         className="flex items-end gap-2 border-t border-neutral-300 bg-card p-3"
       >
         <textarea
+          id="chat-input"
           value={input}
           onChange={(e) => setInput(e.target.value.slice(0, MAX_CHARS))}
           onKeyDown={(e) => {

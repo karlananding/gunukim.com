@@ -16,6 +16,8 @@ import {
   Workflow,
 } from "lucide-react";
 import LiveAppPreview from "@/components/LiveAppPreview";
+import { CaseStudyButton, TrySidebarButton } from "@/components/ProjectActions";
+import SelfHostedSnapshot from "@/components/SelfHostedSnapshot";
 import { isEmbeddable } from "@/lib/embed-check";
 import { projects, type Project } from "@/lib/projects";
 
@@ -126,7 +128,11 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
       <p className="mt-2 text-sm text-neutral-900">{p.tagline}</p>
 
       <div className="mt-4">
-        <LiveAppPreview project={p} embeddable={embeddable} />
+        {p.isSelfHosted ? (
+          <SelfHostedSnapshot project={p} />
+        ) : (
+          <LiveAppPreview project={p} embeddable={embeddable} />
+        )}
       </div>
 
       <div className="mt-4 space-y-3 text-sm text-neutral-950">
@@ -144,7 +150,7 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
         </ul>
       </div>
 
-      {p.recruiterTestGuide.length > 0 && (
+      {p.recruiterTestGuide.length > 0 && !p.isSelfHosted && (
         <details className="mt-4 rounded-xl border border-neutral-300 bg-background p-3 text-sm">
           <summary className="cursor-pointer font-medium text-neutral-950 marker:text-black">
             Try it in 60 seconds
@@ -162,9 +168,16 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
       </div>
 
       <div className="mt-auto flex flex-wrap gap-3 pt-5">
-        <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-          Launch app <ExternalLink className="size-4" />
-        </a>
+        {p.isSelfHosted ? (
+          <>
+            <TrySidebarButton className={btnPrimary} />
+            <CaseStudyButton project={p} className={btnSecondary} />
+          </>
+        ) : (
+          <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
+            Launch app <ExternalLink className="size-4" />
+          </a>
+        )}
         <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
           <Code className="size-4" /> Source
         </a>
@@ -199,7 +212,7 @@ function PipelineCard({ p }: { p: Project }) {
 }
 
 export default async function Home() {
-  const embeddable = await Promise.all(liveApps.map((p) => isEmbeddable(p.liveUrl)));
+  const embeddable = await Promise.all(liveApps.map((p) => (p.isSelfHosted ? false : isEmbeddable(p.liveUrl))));
 
   return (
     <div className="space-y-14">
