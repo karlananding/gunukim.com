@@ -24,13 +24,20 @@ const MAX_OUTPUT_TOKENS = 1_200;
 
 /** Browser origins allowed to call this API in production. */
 const ALLOWED_HOSTS = new Set(["gunukim.com", "www.gunukim.com"]);
+/**
+ * This project's own Vercel URLs only: gunukim-hub.vercel.app plus preview /
+ * branch deployments like gunukim-hub-git-main-<team>.vercel.app or
+ * gunukim-hub-<hash>-<team>.vercel.app. Single DNS label, so look-alikes such
+ * as gunukim-hub.evil.vercel.app or other users' *.vercel.app sites are rejected.
+ */
+const VERCEL_PROJECT_HOST = /^gunukim-hub(?:-[a-z0-9-]+)?\.vercel\.app$/;
 function isAllowedHost(host: string) {
-  return ALLOWED_HOSTS.has(host) || host.endsWith(".vercel.app");
+  return ALLOWED_HOSTS.has(host) || VERCEL_PROJECT_HOST.test(host);
 }
 
 /**
  * Same-site guard: in production, reject requests whose Origin (or Referer
- * fallback) isn't gunukim.com / *.vercel.app. Stops other websites from using
+ * fallback) isn't gunukim.com or this project's Vercel URLs. Stops other websites from using
  * this endpoint from visitors' browsers. Non-browser clients can forge these
  * headers, so the IP rate limit remains the backstop.
  */

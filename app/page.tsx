@@ -11,6 +11,7 @@ import {
   MapPin,
   MessageCircle,
   Network,
+  Phone,
   ShieldCheck,
   Workflow,
 } from "lucide-react";
@@ -20,6 +21,7 @@ import { projects, type Project } from "@/lib/projects";
 
 const RESUME_PDF = "/Gunu_Kim_Resume.pdf";
 const EMAIL = "karlananding@gmail.com";
+const PHONE = "201-973-8808";
 const GITHUB = "https://github.com/karlananding";
 const LINKEDIN = "https://www.linkedin.com/in/gunu-kim-757a792aa";
 
@@ -216,11 +218,18 @@ export default async function Home() {
                 warehouse coordination — now turning everyday operational bottlenecks into auditable AI tools with
                 Gemini, Claude Code, and Next.js.
               </p>
-              <p className="mt-4 inline-flex items-center gap-2 text-black">
-                <Mail className="size-4 shrink-0" aria-hidden />
-                <span className="sr-only">Email: </span>
-                <span className="font-medium select-all">{EMAIL}</span>
-              </p>
+              <div className="mt-4 flex flex-col gap-1.5 text-black">
+                <p className="inline-flex items-center gap-2">
+                  <Mail className="size-4 shrink-0" aria-hidden />
+                  <span className="sr-only">Email: </span>
+                  <span className="font-medium select-all">{EMAIL}</span>
+                </p>
+                <p className="inline-flex items-center gap-2">
+                  <Phone className="size-4 shrink-0" aria-hidden />
+                  <span className="sr-only">Phone: </span>
+                  <span className="font-medium select-all">{PHONE}</span>
+                </p>
+              </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <a href={RESUME_PDF} download className={btnPrimary}>
                   <Download className="size-4" /> Download resume (PDF)
