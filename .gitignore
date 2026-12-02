@@ -40,3 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 !.env.example
+
+# private office documents
+*.xlsx
+*.xls
+*.docx
+*.doc
+*.csv

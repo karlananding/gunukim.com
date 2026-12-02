@@ -5,8 +5,8 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
-const MAX_CHARS = 2000;
-const MAX_HISTORY = 20;
+const MAX_CHARS = 500; // matches the API's per-message cap
+const MAX_HISTORY = 12; // matches the API's conversation cap
 
 /** Short button labels; clicking sends the full question. */
 const SUGGESTIONS = [
@@ -103,7 +103,10 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
     setLoading(true);
 
     // Send history without the static greeting, capped to the server limit.
-    const payload = next.filter((m) => m !== GREETING).slice(-MAX_HISTORY);
+    const payload = next
+      .filter((m) => m !== GREETING)
+      .slice(-MAX_HISTORY)
+      .map((m) => (m.role === "assistant" ? { ...m, content: m.content.slice(0, 4000) } : m));
 
     try {
       const res = await fetch("/api/chat", {

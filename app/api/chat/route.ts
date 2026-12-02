@@ -8,17 +8,51 @@ import { checkRateLimit } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const MAX_MESSAGES = 20;
-const MAX_MESSAGE_CHARS = 2_000;
+// Abuse / token-cost caps (keep in sync with components/chat-panel.tsx).
+const MAX_MESSAGES = 12;
+const MAX_USER_CHARS = 500;
+const MAX_ASSISTANT_CHARS = 4_000; // prior replies echoed back as history
 const MAX_TOTAL_CHARS = 12_000;
+/**
+ * Hard ceiling on generated tokens per reply. Gemini counts thinking tokens
+ * toward this cap and ignores a fixed thinking budget, so it must cover both:
+ * measured replies use ~200–600 thinking + ~190–260 answer tokens (answers are
+ * held to ~180 words by the system prompt). 1,200 leaves headroom while
+ * bounding worst-case cost per request.
+ */
+const MAX_OUTPUT_TOKENS = 1_200;
+
+/** Browser origins allowed to call this API in production. */
+const ALLOWED_HOSTS = new Set(["gunukim.com", "www.gunukim.com"]);
+function isAllowedHost(host: string) {
+  return ALLOWED_HOSTS.has(host) || host.endsWith(".vercel.app");
+}
+
+/**
+ * Same-site guard: in production, reject requests whose Origin (or Referer
+ * fallback) isn't gunukim.com / *.vercel.app. Stops other websites from using
+ * this endpoint from visitors' browsers. Non-browser clients can forge these
+ * headers, so the IP rate limit remains the backstop.
+ */
+function isAllowedOrigin(request: Request): boolean {
+  if (process.env.NODE_ENV !== "production") return true;
+  const source = request.headers.get("origin") || request.headers.get("referer");
+  if (!source) return false;
+  try {
+    const url = new URL(source);
+    return url.protocol === "https:" && isAllowedHost(url.hostname);
+  } catch {
+    return false;
+  }
+}
 
 const ChatRequestSchema = z.object({
   messages: z
     .array(
-      z.object({
-        role: z.enum(["user", "assistant"]),
-        content: z.string().trim().min(1).max(MAX_MESSAGE_CHARS),
-      }),
+      z.discriminatedUnion("role", [
+        z.object({ role: z.literal("user"), content: z.string().trim().min(1).max(MAX_USER_CHARS) }),
+        z.object({ role: z.literal("assistant"), content: z.string().trim().min(1).max(MAX_ASSISTANT_CHARS) }),
+      ]),
     )
     .min(1)
     .max(MAX_MESSAGES)
@@ -46,6 +80,11 @@ function jsonError(status: number, error: string, headers: HeadersInit = {}) {
 }
 
 export async function POST(request: Request) {
+  // 0. Origin allowlist (production only)
+  if (!isAllowedOrigin(request)) {
+    return jsonError(403, "Forbidden.");
+  }
+
   // 1. Rate limit
   const rl = checkRateLimit(getClientIp(request));
   const rlHeaders = {
@@ -86,10 +125,9 @@ export async function POST(request: Request) {
       config: {
         systemInstruction,
         temperature: 0.3,
-        // Thinking tokens count toward maxOutputTokens, so keep thinking low
-        // (fast, factual Q&A) and leave headroom for the visible answer.
+        // Thinking tokens count toward maxOutputTokens; LOW keeps them bounded.
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
-        maxOutputTokens: 4096,
+        maxOutputTokens: MAX_OUTPUT_TOKENS,
       },
     });
 
@@ -109,6 +147,9 @@ export async function POST(request: Request) {
             finishReason = chunk.candidates?.[0]?.finishReason ?? finishReason;
             usage = chunk.usageMetadata ?? usage;
           }
+          // Token usage per reply (no message content) for cost monitoring.
+          const u = usage as { thoughtsTokenCount?: number; candidatesTokenCount?: number } | undefined;
+          console.info("[chat] usage", { thoughts: u?.thoughtsTokenCount ?? 0, answer: u?.candidatesTokenCount ?? 0, finishReason });
           if (finishReason && finishReason !== "STOP") {
             console.warn("[chat] non-STOP finish", finishReason, JSON.stringify(usage));
           }
