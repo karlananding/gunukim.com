@@ -252,8 +252,8 @@ export default async function Home() {
                 <a href={GITHUB} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
                   <Code className="size-4" /> GitHub
                 </a>
-                <a href="#live-apps" className={btnSecondary}>
-                  See live apps <ArrowRight className="size-4" />
+                <a href="#ai-projects" className={btnSecondary}>
+                  Explore AI Projects <ArrowRight className="size-4" />
                 </a>
                 <a href="#assistant" className={`${btnSecondary} lg:hidden`}>
                   <MessageCircle className="size-4" /> Ask the AI assistant
@@ -270,12 +270,12 @@ export default async function Home() {
               </dl>
             </section>
 
-            {/* Featured live apps */}
+            {/* AI projects */}
             <section className="space-y-6">
               <SectionHeading
-                id="live-apps"
-                title="Featured Live Apps"
-                subtitle="Practical AI tools built from real operations problems — each includes safe sample data."
+                id="ai-projects"
+                title="AI Projects"
+                subtitle="Practical AI tools independently designed and built by Gunu Kim for this portfolio — inspired by real operational bottlenecks, with safe sample data included."
               />
               <div className="grid gap-6 2xl:grid-cols-2">
                 {liveApps.map((p, i) => (

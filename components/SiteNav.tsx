@@ -5,7 +5,7 @@ const RESUME_PDF = "/Gunu_Kim_Resume.pdf";
 
 const LINKS = [
   { href: "#assistant", label: "Ask AI" },
-  { href: "/#live-apps", label: "Live Apps" },
+  { href: "/#ai-projects", label: "AI Projects" },
   { href: "/#experience", label: "Experience" },
   { href: "/#playbook", label: "Playbook" },
 ];
