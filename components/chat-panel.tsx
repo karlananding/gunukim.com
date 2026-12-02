@@ -2,11 +2,13 @@
 
 import { Bot, LoaderCircle, RotateCcw, Send } from "lucide-react";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
+import { SPOTLIGHT_EVENT } from "@/components/ProjectActions";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
 const MAX_CHARS = 500; // matches the API's per-message cap
 const MAX_HISTORY = 12; // matches the API's conversation cap
+const SPOTLIGHT_MS = 1800;
 
 /** Short button labels; clicking sends the full question. */
 const SUGGESTIONS = [
@@ -86,7 +88,28 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [spotlight, setSpotlight] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  // "Try in Sidebar →": bring the panel into view, focus the input, and spotlight it briefly.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    function onSpotlight() {
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      panelRef.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "nearest" });
+      inputRef.current?.focus({ preventScroll: true });
+      setSpotlight(true);
+      clearTimeout(timer);
+      timer = setTimeout(() => setSpotlight(false), SPOTLIGHT_MS);
+    }
+    window.addEventListener(SPOTLIGHT_EVENT, onSpotlight);
+    return () => {
+      window.removeEventListener(SPOTLIGHT_EVENT, onSpotlight);
+      clearTimeout(timer);
+    };
+  }, []);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
@@ -154,9 +177,13 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
 
   return (
     <section
+      ref={panelRef}
       id="assistant"
+      data-spotlight={spotlight || undefined}
       aria-label="Gunu Kim AI portfolio assistant"
-      className={`flex min-h-0 scroll-mt-20 flex-col overflow-hidden rounded-2xl border border-neutral-300 bg-card shadow-sm ${className}`}
+      className={`flex min-h-0 scroll-mt-20 scroll-mb-6 flex-col overflow-hidden rounded-2xl border border-neutral-300 bg-card transition-all duration-300 ${
+        spotlight ? "shadow-[0_0_30px_rgba(245,158,11,0.45)] ring-4 ring-amber-500" : "shadow-sm"
+      } ${className}`}
     >
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-neutral-300 px-4 py-3">
@@ -221,6 +248,20 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
         )}
       </div>
 
+      {/* Spotlight banner: shown only during the "Try in Sidebar" spotlight, then fades out */}
+      <div
+        aria-hidden={!spotlight}
+        className={`grid shrink-0 transition-all duration-300 ease-out ${
+          spotlight ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+      >
+        <div className="overflow-hidden">
+          <p className="border-t border-amber-600 bg-neutral-950 px-4 py-2 text-center text-xs font-semibold text-white">
+            Ready — type a question or click a starter prompt below
+          </p>
+        </div>
+      </div>
+
       {/* Starter prompts: always visible 2×2 grid pinned above the input */}
       <div
         role="group"
@@ -250,6 +291,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
         className="flex items-end gap-2 border-t border-neutral-300 bg-card p-3"
       >
         <textarea
+          ref={inputRef}
           id="chat-input"
           value={input}
           onChange={(e) => setInput(e.target.value.slice(0, MAX_CHARS))}
@@ -262,7 +304,11 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           rows={1}
           placeholder="Ask about experience, metrics, projects…"
           aria-label="Message"
-          className="max-h-32 min-h-10 flex-1 resize-none rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm text-black placeholder:text-neutral-600 outline-none focus:border-black focus:ring-2 focus:ring-amber-200"
+          className={`max-h-32 min-h-10 flex-1 resize-none rounded-xl px-3 py-2 text-sm text-black placeholder:text-neutral-600 outline-none transition-all duration-300 ${
+            spotlight
+              ? "border-2 border-amber-600 bg-amber-50 ring-4 ring-amber-400/50"
+              : "border border-neutral-300 bg-white focus:border-black focus:ring-2 focus:ring-amber-200"
+          }`}
         />
         <button
           type="submit"

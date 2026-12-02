@@ -2,15 +2,13 @@
 
 import { ArrowRight } from "lucide-react";
 
-/** Scrolls to the always-open chat panel and focuses its input. */
+/** Window event the chat panel listens for: scroll into view, focus input, spotlight. */
+export const SPOTLIGHT_EVENT = "assistant:spotlight";
+
+/** Brings the always-open chat panel into view and spotlights it (handled in chat-panel.tsx). */
 export function TrySidebarButton({ className = "" }: { className?: string }) {
-  function focusChat() {
-    const input = document.getElementById("chat-input") as HTMLTextAreaElement | null;
-    document.getElementById("assistant")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    input?.focus({ preventScroll: true });
-  }
   return (
-    <button type="button" onClick={focusChat} className={className}>
+    <button type="button" onClick={() => window.dispatchEvent(new Event(SPOTLIGHT_EVENT))} className={className}>
       Try in Sidebar <ArrowRight className="size-4" />
     </button>
   );

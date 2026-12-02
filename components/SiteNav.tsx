@@ -26,10 +26,6 @@ export default function SiteNav() {
         </Link>
 
         <div className="hidden items-center gap-1 text-sm md:flex">
-          {/* "#assistant" stays on the current page: the chat panel lives in the shared shell. */}
-          <a href="#assistant" className={linkCls}>
-            Ask AI
-          </a>
           {SECTIONS.map((s) => (
             <SectionLink key={s.id} id={s.id} className={linkCls}>
               {s.label}
