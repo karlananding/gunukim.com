@@ -26,11 +26,11 @@ function renderInline(text: string): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|https?:\/\/[^\s)]+)/g);
   return parts.map((part, i) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      return <strong key={i} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>;
+      return <strong key={i} className="font-semibold text-black">{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
       return (
-        <code key={i} className="rounded border border-border bg-card px-1 font-mono text-xs text-foreground">
+        <code key={i} className="rounded border border-neutral-300 bg-stone-100 px-1 font-mono text-xs text-black">
           {part.slice(1, -1)}
         </code>
       );
@@ -44,7 +44,7 @@ function renderInline(text: string): ReactNode[] {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="break-all font-medium text-accent underline underline-offset-2 hover:text-accent-ink"
+            className="break-all font-medium text-amber-900 underline underline-offset-2 hover:text-black"
           >
             {url}
           </a>
@@ -62,7 +62,7 @@ function Formatted({ text }: { text: string }) {
       {text.split("\n").map((line, i) => {
         const bullet = line.match(/^\s*[-*•]\s+(.*)$/);
         const heading = line.match(/^#{1,6}\s+(.*)$/);
-        if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) return <hr key={i} className="my-2 border-border" />;
+        if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) return <hr key={i} className="my-2 border-neutral-300" />;
         if (bullet) {
           return (
             <div key={i} className="flex gap-2 pl-1">
@@ -154,21 +154,21 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
     <section
       id="assistant"
       aria-label="Gunu Kim AI portfolio assistant"
-      className={`flex min-h-0 scroll-mt-20 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm ${className}`}
+      className={`flex min-h-0 scroll-mt-20 flex-col overflow-hidden rounded-2xl border border-neutral-300 bg-card shadow-sm ${className}`}
     >
       {/* Header */}
-      <div className="flex items-center gap-3 border-b border-border px-4 py-3">
-        <span className="flex size-9 items-center justify-center rounded-full bg-accent-soft text-accent-ink">
+      <div className="flex items-center gap-3 border-b border-neutral-300 px-4 py-3">
+        <span className="flex size-9 items-center justify-center rounded-full border border-neutral-300 bg-amber-100 text-black">
           <Bot className="size-5" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+          <p className="flex items-center gap-2 text-sm font-semibold text-neutral-950">
             AI Portfolio Assistant
-            <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-ink">
-              <span className="size-1.5 rounded-full bg-accent-bright" /> Online
+            <span className="inline-flex items-center gap-1 rounded-full border border-neutral-300 bg-emerald-100 px-2 py-0.5 text-[11px] font-semibold text-black">
+              <span className="size-1.5 rounded-full bg-emerald-600" /> Online
             </span>
           </p>
-          <p className="truncate text-xs text-muted">Grounded in Gunu Kim&apos;s resume &amp; projects</p>
+          <p className="truncate text-xs text-neutral-800">Grounded in Gunu Kim&apos;s resume &amp; projects</p>
         </div>
         {messages.length > 1 && (
           <button
@@ -177,7 +177,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
             disabled={loading}
             aria-label="Start a new conversation"
             title="New conversation"
-            className="rounded-lg p-2 text-muted hover:bg-subtle hover:text-foreground disabled:opacity-40"
+            className="rounded-lg border border-transparent p-2 text-black hover:border-neutral-300 hover:bg-stone-100 disabled:cursor-not-allowed"
           >
             <RotateCcw className="size-4" />
           </button>
@@ -195,8 +195,8 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
             <div
               className={`max-w-[88%] space-y-1 rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                 m.role === "user"
-                  ? "rounded-br-md bg-ink text-white"
-                  : "rounded-bl-md border border-border bg-subtle text-foreground"
+                  ? "rounded-br-md border border-neutral-300 bg-amber-50/70 text-black"
+                  : "rounded-bl-md border border-neutral-300 bg-white text-neutral-950"
               }`}
             >
               {m.content ? (
@@ -213,7 +213,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
         ))}
 
         {error && (
-          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-800">
+          <p role="alert" className="rounded-lg border border-red-300 bg-red-50 px-3 py-2 text-xs font-medium text-red-950">
             {error}
           </p>
         )}
@@ -221,13 +221,13 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
 
       {/* Starter prompts (pinned above input) */}
       {showSuggestions && (
-        <div className="flex flex-wrap gap-2 border-t border-border bg-background px-4 py-3">
+        <div className="flex flex-wrap gap-2 border-t border-neutral-300 bg-background px-4 py-3">
           {SUGGESTIONS.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => send(s)}
-              className="rounded-full border border-border bg-card px-3 py-1.5 text-left text-xs text-muted shadow-sm transition hover:border-accent-bright hover:bg-accent-soft hover:text-accent-ink"
+              className="rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-left text-xs font-medium text-black shadow-sm transition hover:border-black hover:bg-amber-50"
             >
               {s}
             </button>
@@ -241,7 +241,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           e.preventDefault();
           send(input);
         }}
-        className="flex items-end gap-2 border-t border-border bg-card p-3"
+        className="flex items-end gap-2 border-t border-neutral-300 bg-card p-3"
       >
         <textarea
           value={input}
@@ -255,13 +255,13 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           rows={1}
           placeholder="Ask about experience, metrics, projects…"
           aria-label="Message"
-          className="max-h-32 min-h-10 flex-1 resize-none rounded-xl border border-border bg-background px-3 py-2 text-sm text-foreground placeholder:text-stone-500 outline-none focus:border-accent-bright focus:ring-2 focus:ring-accent-soft"
+          className="max-h-32 min-h-10 flex-1 resize-none rounded-xl border border-neutral-300 bg-white px-3 py-2 text-sm text-black placeholder:text-neutral-600 outline-none focus:border-black focus:ring-2 focus:ring-amber-200"
         />
         <button
           type="submit"
           disabled={loading || !input.trim()}
           aria-label="Send message"
-          className="inline-flex size-10 items-center justify-center rounded-xl bg-accent text-white shadow-sm hover:bg-accent-ink disabled:opacity-40"
+          className="inline-flex size-10 items-center justify-center rounded-xl bg-neutral-950 text-white shadow-sm hover:bg-black disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:text-neutral-800"
         >
           {loading ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
         </button>

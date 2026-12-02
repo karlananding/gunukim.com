@@ -85,17 +85,17 @@ const playbook = [
   },
 ];
 
-const card = "rounded-2xl border border-border bg-card shadow-sm";
+const card = "rounded-2xl border border-neutral-300 bg-card shadow-sm";
 const btnPrimary =
-  "inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-slate-700";
+  "inline-flex items-center gap-2 rounded-xl bg-neutral-950 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-black";
 const btnSecondary =
-  "inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground shadow-sm hover:border-accent-bright hover:bg-accent-soft hover:text-accent-ink";
+  "inline-flex items-center gap-2 rounded-xl border border-neutral-400 bg-white px-4 py-2.5 text-sm font-semibold text-black shadow-sm hover:border-black hover:bg-amber-50";
 
 function SectionHeading({ id, title, subtitle }: { id?: string; title: string; subtitle?: string }) {
   return (
     <div id={id} className="scroll-mt-24">
-      <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{title}</h2>
-      {subtitle && <p className="mt-1.5 text-muted">{subtitle}</p>}
+      <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">{title}</h2>
+      {subtitle && <p className="mt-1.5 text-neutral-900">{subtitle}</p>}
     </div>
   );
 }
@@ -104,7 +104,7 @@ function TechTags({ items }: { items: string[] }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {items.map((t) => (
-        <span key={t} className="rounded-md border border-border bg-subtle px-2 py-0.5 font-mono text-xs text-stone-700">
+        <span key={t} className="rounded-md border border-neutral-300 bg-stone-100 px-2 py-0.5 font-mono text-xs text-black">
           {t}
         </span>
       ))}
@@ -116,19 +116,19 @@ function LiveAppCard({ p }: { p: Project }) {
   return (
     <article className={`${card} flex flex-col p-6`}>
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-xl font-semibold text-foreground">{p.title}</h3>
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-1 text-xs font-semibold text-accent-ink">
+        <h3 className="text-xl font-semibold text-black">{p.title}</h3>
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-neutral-300 bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-black">
           <span className="size-1.5 rounded-full bg-accent-bright" /> {p.status}
         </span>
       </div>
-      <p className="mt-2 text-sm text-muted">{p.tagline}</p>
+      <p className="mt-2 text-sm text-neutral-900">{p.tagline}</p>
 
-      <div className="mt-4 space-y-3 text-sm text-foreground">
+      <div className="mt-4 space-y-3 text-sm text-neutral-950">
         <p>
           <span className="font-semibold">Problem: </span>
           {p.problemSolved}
         </p>
-        <ul className="space-y-1.5 text-muted">
+        <ul className="space-y-1.5 text-neutral-900">
           {p.keyFeatures.map((f) => (
             <li key={f} className="flex gap-2">
               <span aria-hidden className="text-accent">•</span>
@@ -139,11 +139,11 @@ function LiveAppCard({ p }: { p: Project }) {
       </div>
 
       {p.recruiterTestGuide.length > 0 && (
-        <details className="mt-4 rounded-xl border border-border bg-background p-3 text-sm">
-          <summary className="cursor-pointer font-medium text-foreground marker:text-accent">
+        <details className="mt-4 rounded-xl border border-neutral-300 bg-background p-3 text-sm">
+          <summary className="cursor-pointer font-medium text-neutral-950 marker:text-black">
             Try it in 60 seconds
           </summary>
-          <ol className="mt-2 list-decimal space-y-1 pl-5 text-muted marker:text-accent">
+          <ol className="mt-2 list-decimal space-y-1 pl-5 text-neutral-900 marker:text-black">
             {p.recruiterTestGuide.map((s) => (
               <li key={s}>{s}</li>
             ))}
@@ -171,13 +171,13 @@ function PipelineCard({ p }: { p: Project }) {
   return (
     <article className={`${card} p-5`}>
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="font-semibold text-foreground">{p.title}</h3>
-        <span className="rounded-full border border-border bg-subtle px-2.5 py-0.5 text-xs font-medium text-stone-700">
+        <h3 className="font-semibold text-black">{p.title}</h3>
+        <span className="rounded-full border border-neutral-300 bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-black">
           {p.status}
         </span>
       </div>
-      <p className="mt-1.5 text-sm text-muted">{p.tagline}</p>
-      <ul className="mt-3 space-y-1 text-sm text-muted">
+      <p className="mt-1.5 text-sm text-neutral-900">{p.tagline}</p>
+      <ul className="mt-3 space-y-1 text-sm text-neutral-900">
         {p.keyFeatures.map((f) => (
           <li key={f} className="flex gap-2">
             <span aria-hidden className="text-accent">•</span>
@@ -195,17 +195,17 @@ function PipelineCard({ p }: { p: Project }) {
 export default function Home() {
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
+      <header className="sticky top-0 z-30 border-b border-neutral-300 bg-background/90 backdrop-blur">
         <nav className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3">
-          <a href="#top" className="font-semibold tracking-tight text-foreground">
-            gunukim<span className="text-accent">.com</span>
+          <a href="#top" className="font-semibold tracking-tight text-neutral-950">
+            gunukim<span className="text-amber-800">.com</span>
           </a>
-          <div className="hidden gap-6 text-sm text-muted md:flex">
-            <a href="#apps" className="hover:text-accent">Live Apps</a>
-            <a href="#pipeline" className="hover:text-accent">Pipeline</a>
-            <a href="#experience" className="hover:text-accent">Experience</a>
-            <a href="#playbook" className="hover:text-accent">Playbook</a>
-            <a href="#contact" className="hover:text-accent">Contact</a>
+          <div className="hidden gap-6 text-sm text-neutral-900 md:flex">
+            <a href="#apps" className="hover:text-black hover:underline underline-offset-4">Live Apps</a>
+            <a href="#pipeline" className="hover:text-black hover:underline underline-offset-4">Pipeline</a>
+            <a href="#experience" className="hover:text-black hover:underline underline-offset-4">Experience</a>
+            <a href="#playbook" className="hover:text-black hover:underline underline-offset-4">Playbook</a>
+            <a href="#contact" className="hover:text-black hover:underline underline-offset-4">Contact</a>
           </div>
           <a href={RESUME_PDF} download className={btnSecondary.replace("py-2.5", "py-1.5")}>
             <Download className="size-4" /> Resume
@@ -219,15 +219,15 @@ export default function Home() {
           <main className="min-w-0 space-y-14 lg:col-span-7 xl:col-span-8">
             {/* Hero */}
             <section className={`${card} p-6 sm:p-10`}>
-              <p className="inline-flex flex-wrap items-center gap-1.5 text-sm text-muted">
+              <p className="inline-flex flex-wrap items-center gap-1.5 text-sm text-neutral-800">
                 <MapPin className="size-4 text-accent" /> Palisades Park, NJ · U.S. Permanent Resident · Open to
                 on-site, hybrid &amp; remote
               </p>
-              <h1 className="mt-4 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">Gunu Kim</h1>
-              <p className="mt-2 text-lg font-semibold text-accent sm:text-xl">
+              <h1 className="mt-4 text-4xl font-bold tracking-tight text-black sm:text-5xl">Gunu Kim</h1>
+              <p className="mt-2 text-lg font-semibold text-neutral-950 sm:text-xl">
                 Operations Generalist · Assistant Manager · AI Operations Builder
               </p>
-              <p className="mt-5 max-w-3xl leading-relaxed text-muted">
+              <p className="mt-5 max-w-3xl leading-relaxed text-neutral-900">
                 4+ years running end-to-end operations across purchasing, A/R, sales analytics, inventory, and
                 warehouse coordination — now turning everyday operational bottlenecks into auditable AI tools with
                 Gemini, Claude Code, and Next.js.
@@ -246,9 +246,9 @@ export default function Home() {
 
               <dl className="mt-9 grid grid-cols-2 gap-3 xl:grid-cols-4">
                 {metrics.map((m) => (
-                  <div key={m.label} className="rounded-xl border border-border bg-background p-4">
-                    <dt className="text-2xl font-bold text-accent sm:text-3xl">{m.value}</dt>
-                    <dd className="mt-1 text-sm text-muted">{m.label}</dd>
+                  <div key={m.label} className="rounded-xl border border-neutral-300 bg-background p-4">
+                    <dt className="text-2xl font-bold text-black sm:text-3xl">{m.value}</dt>
+                    <dd className="mt-1 text-sm text-neutral-900">{m.label}</dd>
                   </div>
                 ))}
               </dl>
@@ -288,11 +288,11 @@ export default function Home() {
                   <li key={e.role} className="relative border-l-2 border-accent-soft pl-5">
                     <span className="absolute -left-[7px] top-1.5 size-3 rounded-full border-2 border-accent bg-card" />
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="text-lg font-semibold text-foreground">{e.role}</h3>
-                      <span className="font-mono text-sm text-muted">{e.dates}</span>
+                      <h3 className="text-lg font-semibold text-black">{e.role}</h3>
+                      <span className="font-mono text-sm text-neutral-800">{e.dates}</span>
                     </div>
-                    <p className="text-sm text-muted">{e.org}</p>
-                    <ul className="mt-2 space-y-1 text-sm text-foreground">
+                    <p className="text-sm font-medium text-neutral-800">{e.org}</p>
+                    <ul className="mt-2 space-y-1 text-sm text-neutral-950">
                       {e.points.map((pt) => (
                         <li key={pt} className="flex gap-2">
                           <span aria-hidden className="text-accent">•</span>
@@ -310,27 +310,27 @@ export default function Home() {
               <SectionHeading id="certifications" title="Certifications & Education" />
               <div className="grid gap-4 md:grid-cols-3">
                 <div className={`${card} p-5 text-sm`}>
-                  <h3 className="flex items-center gap-2 font-semibold text-foreground">
+                  <h3 className="flex items-center gap-2 font-semibold text-black">
                     <Award className="size-4 text-accent" /> Certifications
                   </h3>
-                  <p className="mt-2 text-foreground">Google AI Professional Certificate</p>
-                  <p className="mt-1 text-foreground">Google Cloud Generative AI Leader</p>
+                  <p className="mt-2 text-neutral-950">Google AI Professional Certificate</p>
+                  <p className="mt-1 text-neutral-950">Google Cloud Generative AI Leader</p>
                 </div>
                 <div className={`${card} p-5 text-sm`}>
-                  <h3 className="flex items-center gap-2 font-semibold text-foreground">
+                  <h3 className="flex items-center gap-2 font-semibold text-black">
                     <GraduationCap className="size-4 text-accent" /> Education &amp; Service
                   </h3>
-                  <p className="mt-2 text-foreground">B.A. Economics &amp; International Trading — Hannam University (2011–2017)</p>
-                  <p className="mt-1 text-muted">Assistant Drill Instructor, 20th Division, ROK Army (2012–2013)</p>
+                  <p className="mt-2 text-neutral-950">B.A. Economics &amp; International Trading — Hannam University (2011–2017)</p>
+                  <p className="mt-1 text-neutral-900">Assistant Drill Instructor, 20th Division, ROK Army (2012–2013)</p>
                 </div>
                 <div className={`${card} p-5 text-sm`}>
-                  <h3 className="flex items-center gap-2 font-semibold text-foreground">
+                  <h3 className="flex items-center gap-2 font-semibold text-black">
                     <Languages className="size-4 text-accent" /> Stack &amp; Languages
                   </h3>
-                  <p className="mt-2 text-foreground">
+                  <p className="mt-2 text-neutral-950">
                     Gemini API, Google AI Studio, Claude Code, Next.js/React, Vercel, Advanced Excel
                   </p>
-                  <p className="mt-1 text-muted">Bilingual: English &amp; Korean</p>
+                  <p className="mt-1 text-neutral-900">Bilingual: English &amp; Korean</p>
                 </div>
               </div>
             </section>
@@ -345,11 +345,11 @@ export default function Home() {
               <div className="grid gap-4 sm:grid-cols-2">
                 {playbook.map(({ icon: Icon, title, body }) => (
                   <div key={title} className={`${card} p-5`}>
-                    <span className="inline-flex size-9 items-center justify-center rounded-lg bg-accent-soft text-accent-ink">
+                    <span className="inline-flex size-9 items-center justify-center rounded-lg border border-neutral-300 bg-amber-100 text-black">
                       <Icon className="size-5" />
                     </span>
-                    <h3 className="mt-3 font-semibold text-foreground">{title}</h3>
-                    <p className="mt-1 text-sm text-muted">{body}</p>
+                    <h3 className="mt-3 font-semibold text-black">{title}</h3>
+                    <p className="mt-1 text-sm text-neutral-900">{body}</p>
                   </div>
                 ))}
               </div>
@@ -357,8 +357,8 @@ export default function Home() {
 
             {/* Contact */}
             <section id="contact" className={`${card} scroll-mt-24 p-6 sm:p-10`}>
-              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Let&apos;s talk</h2>
-              <p className="mt-2 max-w-2xl text-muted">
+              <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">Let&apos;s talk</h2>
+              <p className="mt-2 max-w-2xl text-neutral-900">
                 Hiring for operations, business development, or AI operations? Reach out directly — or ask the AI
                 assistant anything about my background.
               </p>
@@ -375,7 +375,7 @@ export default function Home() {
               </div>
             </section>
 
-            <footer className="flex items-center gap-2 border-t border-border pt-6 pb-2 text-sm text-muted">
+            <footer className="flex items-center gap-2 border-t border-neutral-300 pt-6 pb-2 text-sm text-neutral-800">
               <Hammer className="size-4 text-accent" /> © 2026 Gunu Kim · Built with Next.js, Gemini &amp; Claude Code
             </footer>
           </main>
