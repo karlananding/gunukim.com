@@ -120,14 +120,16 @@ function TechTags({ items }: { items: string[] }) {
 
 function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
   return (
-    <article className={`${card} flex flex-col p-6`}>
+    <article className={`${card} flex h-full flex-col justify-between p-6`}>
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-xl font-semibold text-black">{p.title}</h3>
         <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-neutral-300 bg-emerald-100 px-2.5 py-1 text-xs font-semibold text-black">
           <span className="size-1.5 rounded-full bg-accent-bright" /> {p.status}
         </span>
       </div>
-      <p className="mt-2 text-sm text-neutral-900">{p.tagline}</p>
+      <p className="mt-2 line-clamp-2 min-h-[2.75rem] text-sm text-neutral-900" title={p.tagline}>
+        {p.tagline}
+      </p>
 
       <div className="mt-4">
         {p.isSelfHosted ? (
@@ -137,70 +139,73 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
         )}
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-3">
-        {p.isSelfHosted ? (
-          <TrySidebarButton className={btnPrimary} />
-        ) : (
-          <>
-            <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={btnPrimary}>
-              Launch app <ExternalLink className="size-4" />
-            </a>
-            <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={btnSecondary}>
-              <Code className="size-4" /> Source
-            </a>
-          </>
-        )}
-      </div>
-
-      <ProjectDetails>
-        <p>
-          <span className="font-semibold text-black">Problem: </span>
-          {p.problemSolved}
-        </p>
-
-        <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Key features</h4>
-          <ul className="mt-2 space-y-1.5 text-neutral-900">
-            {p.keyFeatures.map((f) => (
-              <li key={f} className="flex gap-2">
-                <span aria-hidden className="text-accent">•</span>
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
+      {/* Bottom block: pinned to the card bottom so action rows align across a row */}
+      <div className="mt-auto pt-4">
+        <div className="flex flex-wrap gap-3">
+          {p.isSelfHosted ? (
+            <TrySidebarButton className={`${btnPrimary} h-11`} />
+          ) : (
+            <>
+              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} h-11`}>
+                Launch app <ExternalLink className="size-4" />
+              </a>
+              <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={`${btnSecondary} h-11`}>
+                <Code className="size-4" /> Source
+              </a>
+            </>
+          )}
         </div>
 
-        <div>
-          <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Tech stack</h4>
-          <div className="mt-2">
-            <TechTags items={p.techStack} />
-          </div>
-        </div>
+        <ProjectDetails>
+          <p>
+            <span className="font-semibold text-black">Problem: </span>
+            {p.problemSolved}
+          </p>
 
-        {p.competencies.length > 0 && (
           <div>
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Competencies</h4>
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {p.competencies.map((c) => (
-                <span key={c} className="rounded-full border border-neutral-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-black">
-                  {c}
-                </span>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Key features</h4>
+            <ul className="mt-2 space-y-1.5 text-neutral-900">
+              {p.keyFeatures.map((f) => (
+                <li key={f} className="flex gap-2">
+                  <span aria-hidden className="text-accent">•</span>
+                  <span>{f}</span>
+                </li>
               ))}
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Tech stack</h4>
+            <div className="mt-2">
+              <TechTags items={p.techStack} />
             </div>
           </div>
-        )}
 
-        {p.recruiterTestGuide.length > 0 && (
-          <div className="rounded-xl border border-neutral-300 bg-background p-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Try it in 60 seconds</h4>
-            <ol className="mt-2 list-decimal space-y-1 pl-5 text-neutral-900 marker:text-black">
-              {p.recruiterTestGuide.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ol>
-          </div>
-        )}
-      </ProjectDetails>
+          {p.competencies.length > 0 && (
+            <div>
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Competencies</h4>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {p.competencies.map((c) => (
+                  <span key={c} className="rounded-full border border-neutral-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-black">
+                    {c}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {p.recruiterTestGuide.length > 0 && (
+            <div className="rounded-xl border border-neutral-300 bg-background p-3">
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-black">Try it in 60 seconds</h4>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-neutral-900 marker:text-black">
+                {p.recruiterTestGuide.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ol>
+            </div>
+          )}
+        </ProjectDetails>
+      </div>
     </article>
   );
 }
@@ -296,7 +301,8 @@ export default async function Home() {
                 title="AI Projects"
                 subtitle="Practical AI tools independently designed and built by Gunu Kim for this portfolio — inspired by real operational bottlenecks, with safe sample data included."
               />
-              <div className="grid items-start gap-6 2xl:grid-cols-2">
+              {/* 2 columns where each card has room: md (chat stacked below) and xl+ (beside the chat). */}
+              <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {liveApps.map((p, i) => (
                   <LiveAppCard key={p.id} p={p} embeddable={embeddable[i]} />
                 ))}

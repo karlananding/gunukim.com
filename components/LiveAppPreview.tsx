@@ -11,10 +11,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { PREVIEW_FRAME_CLS } from "@/lib/preview";
 import type { Project } from "@/lib/projects";
 
 const DESKTOP_W = 1280;
-const DESKTOP_H = 800;
 const LOAD_TIMEOUT_MS = 9_000;
 
 type Mode = "embed" | "preview";
@@ -55,7 +55,7 @@ function StatementLensMockup() {
   ];
   let offset = 25;
   return (
-    <div className="flex h-full flex-col gap-3 bg-[#faf9f6] p-4 text-black sm:p-5">
+    <div className="flex h-full flex-col gap-2 bg-[#faf9f6] p-3 text-black sm:p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-sm font-bold">
           <ScanSearch className="size-4" /> Statement Lens
@@ -70,9 +70,9 @@ function StatementLensMockup() {
           Analyze credit card statements with Gemini and get a standardized spending dashboard.
         </p>
       </div>
-      <div className="grid min-h-0 flex-1 grid-cols-5 gap-3">
-        <div className="col-span-2 flex flex-col items-center justify-center rounded-lg border border-neutral-300 bg-white p-2">
-          <svg viewBox="0 0 42 42" className="size-16 sm:size-24 xl:size-32" aria-hidden>
+      <div className="grid min-h-0 flex-1 grid-cols-5 grid-rows-[minmax(0,1fr)] gap-2">
+        <div className="col-span-2 flex min-h-0 flex-col items-center justify-center overflow-hidden rounded-lg border border-neutral-300 bg-white p-2">
+          <svg viewBox="0 0 42 42" className="size-16 sm:size-20 xl:size-24" aria-hidden>
             {cats.map((c) => {
               const el = (
                 <circle
@@ -89,7 +89,7 @@ function StatementLensMockup() {
           </svg>
           <p className="mt-1 text-[10px] font-semibold">Spending by Category</p>
         </div>
-        <div className="col-span-3 flex flex-col gap-1.5 rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
+        <div className="col-span-3 flex min-h-0 flex-col gap-1 overflow-hidden rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
           <p className="flex items-center gap-1 font-semibold">
             <AlertTriangle className="size-3 text-amber-700" /> Flagged Transactions
           </p>
@@ -115,7 +115,7 @@ function ParadoxMakerMockup() {
     { tag: "Direct / Similar Match", tone: "amber" as const },
   ];
   return (
-    <div className="flex h-full flex-col gap-3 bg-[#faf9f6] p-4 text-black sm:p-5">
+    <div className="flex h-full flex-col gap-2 bg-[#faf9f6] p-3 text-black sm:p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-sm font-bold">
           <Sparkles className="size-4" /> Paradox Maker
@@ -139,9 +139,9 @@ function ParadoxMakerMockup() {
           <span className="absolute top-1/2 left-2/3 size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-black bg-white" />
         </span>
       </div>
-      <div className="grid min-h-0 flex-1 grid-cols-3 gap-2">
+      <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-[minmax(0,1fr)] gap-2">
         {cards.map((c, i) => (
-          <div key={i} className="flex flex-col gap-1 rounded-lg border border-neutral-300 bg-white p-2">
+          <div key={i} className="flex min-h-0 flex-col gap-1 overflow-hidden rounded-lg border border-neutral-300 bg-white p-2">
             <Pill tone={c.tone}>{c.tag}</Pill>
             <span className="mt-1 h-1.5 w-4/5 rounded bg-stone-200" />
             <span className="h-1.5 w-3/5 rounded bg-stone-200" />
@@ -154,13 +154,12 @@ function ParadoxMakerMockup() {
 
 function POLensMockup() {
   const rows = [
-    { sku: "APX-WP-100BK", flags: [] as string[] },
-    { sku: "DRV-IMP20V", flags: ["PRICE", "AMT"] },
+    { sku: "DRV-IMP20V", flags: ["PRICE", "AMT"] as string[] },
     { sku: "GLV-NIT-L", flags: ["QTY", "AMT"] },
     { sku: "FUEL-FREIGHT", flags: ["UNORDERED"] },
   ];
   return (
-    <div className="flex h-full flex-col gap-3 bg-[#faf9f6] p-4 text-black sm:p-5">
+    <div className="flex h-full flex-col gap-2 bg-[#faf9f6] p-3 text-black sm:p-4">
       <div className="flex items-center justify-between gap-2">
         <span className="flex items-center gap-1.5 text-sm font-bold">
           <ClipboardCheck className="size-4" /> PO Lens
@@ -175,17 +174,16 @@ function POLensMockup() {
           Cent-exact PO vs. invoice matching in your browser. No upload or API key needed.
         </p>
       </div>
-      <div className="grid min-h-0 flex-1 grid-cols-5 gap-3">
-        <div className="col-span-2 flex flex-col gap-2 rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
+      <div className="grid min-h-0 flex-1 grid-cols-5 grid-rows-[minmax(0,1fr)] gap-2">
+        <div className="col-span-2 flex min-h-0 flex-col gap-1.5 overflow-hidden rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
           <p className="font-semibold">Net Amount Variance</p>
           <p className="text-xl font-extrabold leading-none text-amber-800 sm:text-2xl">+$147.84</p>
           <p className="text-[10px] text-neutral-800">Invoice $4,313.95 − PO $4,166.11</p>
-          <div className="mt-auto flex flex-wrap gap-1">
-            <Pill tone="amber">3 Flagged</Pill>
-            <Pill tone="emerald">4 Matched</Pill>
+          <div className="mt-auto">
+            <Pill tone="amber">3 of 7 lines flagged</Pill>
           </div>
         </div>
-        <div className="col-span-3 flex flex-col gap-1.5 rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
+        <div className="col-span-3 flex min-h-0 flex-col gap-1 overflow-hidden rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
           <p className="font-semibold">Line-Item Findings</p>
           {rows.map((r) => (
             <div
@@ -269,15 +267,16 @@ export default function LiveAppPreview({
   const host = project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
   const [mode, setMode] = useState<Mode>(embeddable ? "embed" : "preview");
   const [status, setStatus] = useState<Status>(embeddable ? "idle" : "blocked");
-  const [scale, setScale] = useState(0.42);
+  const [box, setBox] = useState({ w: 520, h: 272 });
   const userChose = useRef(false);
   const frameRef = useRef<HTMLDivElement>(null);
 
-  // Scale the 1280×800 desktop viewport to the container width.
+  // Render the site at 1280px desktop width, scaled to the frame width; the
+  // virtual viewport is as tall as the fixed frame allows, so it fills it.
   useEffect(() => {
     const el = frameRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(([entry]) => setScale(entry.contentRect.width / DESKTOP_W));
+    const ro = new ResizeObserver(([entry]) => setBox({ w: entry.contentRect.width, h: entry.contentRect.height }));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -316,12 +315,13 @@ export default function LiveAppPreview({
     if (next === "embed" && status === "blocked" && embeddable) setStatus("loading");
   }
 
+  const scale = box.w / DESKTOP_W || 0.4;
   const showIframe = embeddable && status !== "idle" && status !== "blocked";
 
   return (
-    <figure className="overflow-hidden rounded-xl border border-neutral-300 bg-white shadow-sm">
+    <figure className={`${PREVIEW_FRAME_CLS} rounded-xl border border-neutral-300 bg-white shadow-sm`}>
       {/* Browser chrome */}
-      <div className="flex items-center gap-2 border-b border-neutral-300 bg-stone-100 px-2.5 py-2">
+      <div className="flex shrink-0 items-center gap-2 border-b border-neutral-300 bg-stone-100 px-2.5 py-2">
         <span className="hidden shrink-0 gap-1 sm:flex" aria-hidden>
           <span className="size-2.5 rounded-full border border-neutral-400 bg-white" />
           <span className="size-2.5 rounded-full border border-neutral-400 bg-white" />
@@ -362,9 +362,7 @@ export default function LiveAppPreview({
       {/* Viewport */}
       <div
         ref={frameRef}
-        className={`relative w-full overflow-hidden bg-[#faf9f6] ${
-          mode === "preview" ? "min-h-56 sm:aspect-[16/10]" : "aspect-[16/10]"
-        }`}
+        className="relative min-h-0 w-full flex-1 overflow-hidden bg-[#faf9f6]"
       >
         {showIframe && (
           <div
@@ -380,7 +378,7 @@ export default function LiveAppPreview({
               tabIndex={-1}
               onLoad={() => setStatus("loaded")}
               className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"
-              style={{ width: DESKTOP_W, height: DESKTOP_H, transform: `scale(${scale})` }}
+              style={{ width: DESKTOP_W, height: Math.ceil(box.h / scale), transform: `scale(${scale})` }}
             />
             <OpenAppOverlay project={project} />
           </div>
@@ -410,7 +408,7 @@ export default function LiveAppPreview({
         )}
 
         {mode === "preview" && (
-          <div className="relative sm:absolute sm:inset-0">
+          <div className="absolute inset-0">
             <Mockup p={project} />
             <OpenAppOverlay project={project} />
           </div>
