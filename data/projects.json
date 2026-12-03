@@ -38,7 +38,7 @@
     "id": "po-lens",
     "title": "PO Lens",
     "status": "Live",
-    "tagline": "Automated B2B Purchase Order & Vendor Invoice Reconciliation Guard",
+    "tagline": "Multi-Step PO-to-Invoice Auditing, Variance Feedback & Auto-Drafted Vendor Emails",
     "liveUrl": "https://polens.gunukim.com",
     "githubUrl": "https://github.com/karlananding/polens",
     "problemSolved": "Eliminates manual line-by-line spreadsheet auditing by normalizing heterogeneous ERP Purchase Orders (.csv) and Vendor Invoices (.xlsx) locally in the browser, enforcing cent-exact matching across quantities, unit prices, line totals, and unordered fees, and generating ready-to-send vendor dispute emails. Built from Gunu's hands-on Operations, Purchasing, and Accounts Receivable management experience—auditing vendor billing, preventing write-offs, and streamlining cross-departmental workflows—turned into a zero-touch automation tool.",
