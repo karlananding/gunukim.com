@@ -21,7 +21,7 @@ const SUGGESTIONS = [
 const GREETING: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm Gunu Kim's AI Portfolio Assistant. Ask me about his experience, AI workflow projects (Statement Lens, Paradox Maker), or leadership principles. All responses are synthesized and trimmed by AI directly from Gunu's manually documented concepts, philosophy, values, and verified background—not generic AI-generated answers.",
+    "Hi! I'm Gunu Kim's AI Portfolio Assistant. Ask me about his experience, AI workflow projects (Statement Lens, PO Lens, Paradox Maker), or leadership principles. All responses are synthesized and trimmed by AI directly from Gunu's manually documented concepts, philosophy, values, and verified background—not generic AI-generated answers.",
 };
 
 /** Minimal, safe inline formatting: **bold**, `code`, and bare https links. */

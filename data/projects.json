@@ -35,6 +35,43 @@
     ]
   },
   {
+    "id": "po-lens",
+    "title": "PO Lens",
+    "status": "Live",
+    "tagline": "Automated B2B Purchase Order & Vendor Invoice Reconciliation Guard",
+    "liveUrl": "https://polens.gunukim.com",
+    "githubUrl": "https://github.com/karlananding/polens",
+    "problemSolved": "Eliminates manual line-by-line spreadsheet auditing by normalizing heterogeneous ERP Purchase Orders (.csv) and Vendor Invoices (.xlsx) locally in the browser, enforcing cent-exact matching across quantities, unit prices, line totals, and unordered fees, and generating ready-to-send vendor dispute emails. Built from Gunu's hands-on Operations, Purchasing, and Accounts Receivable management experience—auditing vendor billing, preventing write-offs, and streamlining cross-departmental workflows—turned into a zero-touch automation tool.",
+    "designIntent": "100% deterministic client-side processing: no external LLM calls or API keys are needed for CSV/Excel reconciliation, so sensitive financial documents never leave the user's browser and nothing is stored on a server. Lines are paired by SKU and description similarity even when column names, column order, row order, letterhead rows, and summary footers differ between the PO and the invoice.",
+    "keyFeatures": [
+      "Normalizes mismatched ERP PO (.csv) and vendor invoice (.xlsx) layouts—different column names and order, letterhead rows, summary footers—entirely in the browser",
+      "Cent-exact rule engine flags QTY, PRICE, AMT, UNORDERED, and MISSING discrepancies with a Hold for Review or Auto-Approved verdict",
+      "Line-item comparison table with net amount variance and a discrepancies-only filter",
+      "Auto-drafted Vendor Dispute Email built from every flagged finding, plus an Automation Roadmap toward an end-to-end ERP/email AP pipeline"
+    ],
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "Client-Side SheetJS / CSV Parser",
+      "Deterministic Rule Engine",
+      "Tailwind CSS",
+      "Vercel"
+    ],
+    "competencies": [
+      "Purchasing & Accounts Payable Controls",
+      "Three-Way Match & Cent-Exact Reconciliation",
+      "Zero-Storage Browser Privacy (No API Keys)",
+      "Heterogeneous Data Normalization",
+      "Vendor Dispute Communication",
+      "AP Automation Roadmapping"
+    ],
+    "recruiterTestGuide": [
+      "Click the Hold for Review vs. Auto-Approved preset scenarios to inspect how price hikes, quantity overages, missing items, and unapproved surcharges are flagged (QTY, PRICE, AMT, UNORDERED, MISSING).",
+      "Download or upload the mismatched .csv PO and .xlsx Invoice files—reordered columns/rows and summary footers—to watch 100% local, zero-API-key reconciliation run instantly.",
+      "Review the auto-populated Vendor Dispute Email draft, then click Automation Roadmap to see how this engine scales into an end-to-end ERP/email AP pipeline."
+    ]
+  },
+  {
     "id": "paradox-maker",
     "title": "Paradox Maker",
     "status": "Live",

@@ -3,8 +3,11 @@
 import {
   AlertTriangle,
   ArrowUpRight,
+  ClipboardCheck,
+  FileSpreadsheet,
   FileText,
   Lock,
+  Mail,
   MonitorPlay,
   ScanSearch,
   ShieldCheck,
@@ -165,6 +168,77 @@ function ParadoxMakerMockup({ p }: { p: Project }) {
   );
 }
 
+function POLensMockup({ p }: { p: Project }) {
+  const rows = [
+    { sku: "APX-WP-100BK", flags: [] as string[] },
+    { sku: "DRV-IMP20V", flags: ["PRICE", "AMT"] },
+    { sku: "GLV-NIT-L", flags: ["QTY", "AMT"] },
+    { sku: "FUEL-FREIGHT", flags: ["UNORDERED"] },
+  ];
+  return (
+    <div className="flex h-full flex-col gap-3 bg-[#faf9f6] p-4 text-black sm:p-5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-sm font-bold">
+          <ClipboardCheck className="size-4" /> PO Lens
+        </span>
+        <Pill tone="amber">
+          <AlertTriangle className="size-3" /> Hold for Review
+        </Pill>
+      </div>
+      <div>
+        <p className="text-base font-bold leading-tight sm:text-lg">B2B Purchase Order &amp; Invoice Guard</p>
+        <p className="mt-0.5 text-xs text-neutral-900">
+          Cent-exact PO vs. invoice matching in your browser. No upload or API key needed.
+        </p>
+      </div>
+      <div className="grid min-h-0 flex-1 grid-cols-5 gap-3">
+        <div className="col-span-2 flex flex-col gap-2 rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
+          <p className="font-semibold">Net Amount Variance</p>
+          <p className="text-xl font-extrabold leading-none text-amber-800 sm:text-2xl">+$147.84</p>
+          <p className="text-[10px] text-neutral-800">Invoice $4,313.95 − PO $4,166.11</p>
+          <div className="mt-auto flex flex-wrap gap-1">
+            <Pill tone="amber">3 Flagged</Pill>
+            <Pill tone="emerald">4 Matched</Pill>
+          </div>
+        </div>
+        <div className="col-span-3 flex flex-col gap-1.5 rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
+          <p className="font-semibold">Line-Item Findings</p>
+          {rows.map((r) => (
+            <div
+              key={r.sku}
+              className={`flex items-center justify-between gap-1 rounded border border-neutral-300 px-1.5 py-1 ${
+                r.flags.length ? "bg-amber-50" : "bg-white"
+              }`}
+            >
+              <span className="truncate font-mono text-[10px]">{r.sku}</span>
+              <span className="flex shrink-0 gap-1">
+                {r.flags.length ? (
+                  r.flags.map((f) => (
+                    <Pill key={f} tone="amber">
+                      {f}
+                    </Pill>
+                  ))
+                ) : (
+                  <Pill tone="emerald">Matched</Pill>
+                )}
+              </span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2">
+        <LaunchButton href={p.liveUrl} />
+        <span className="inline-flex items-center gap-1 rounded-lg border border-neutral-400 bg-white px-2.5 py-1.5 text-xs font-semibold">
+          <Mail className="size-3.5" /> Vendor Dispute Email
+        </span>
+        <span className="hidden items-center gap-1 rounded-lg border border-neutral-400 bg-white px-2.5 py-1.5 text-xs font-semibold sm:inline-flex">
+          <FileSpreadsheet className="size-3.5" /> CSV · XLSX
+        </span>
+      </div>
+    </div>
+  );
+}
+
 function GenericMockup({ p }: { p: Project }) {
   return (
     <div className="flex h-full flex-col justify-between gap-3 bg-[#faf9f6] p-5 text-black">
@@ -187,6 +261,7 @@ function GenericMockup({ p }: { p: Project }) {
 function Mockup({ p }: { p: Project }) {
   if (p.id === "statement-lens") return <StatementLensMockup p={p} />;
   if (p.id === "paradox-maker") return <ParadoxMakerMockup p={p} />;
+  if (p.id === "po-lens") return <POLensMockup p={p} />;
   return <GenericMockup p={p} />;
 }
 
