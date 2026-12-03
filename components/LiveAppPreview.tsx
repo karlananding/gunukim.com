@@ -4,15 +4,11 @@ import {
   AlertTriangle,
   ArrowUpRight,
   ClipboardCheck,
-  FileSpreadsheet,
-  FileText,
   Lock,
-  Mail,
   MonitorPlay,
   ScanSearch,
   ShieldCheck,
   Sparkles,
-  Upload,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/lib/projects";
@@ -50,7 +46,7 @@ function Pill({ children, tone = "stone" }: { children: React.ReactNode; tone?: 
   );
 }
 
-function StatementLensMockup({ p }: { p: Project }) {
+function StatementLensMockup() {
   const cats = [
     { label: "Dining", pct: 32, color: "#b45309" },
     { label: "Travel", pct: 24, color: "#0a0a0a" },
@@ -108,20 +104,11 @@ function StatementLensMockup({ p }: { p: Project }) {
           <p className="mt-auto text-[10px] text-neutral-800">Illustrative sample layout</p>
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <LaunchButton href={p.liveUrl} />
-        <span className="inline-flex items-center gap-1 rounded-lg border border-neutral-400 bg-white px-2.5 py-1.5 text-xs font-semibold">
-          <FileText className="size-3.5" /> Try Sample Statement
-        </span>
-        <span className="hidden items-center gap-1 rounded-lg border border-neutral-400 bg-white px-2.5 py-1.5 text-xs font-semibold sm:inline-flex">
-          <Upload className="size-3.5" /> Upload PDF
-        </span>
-      </div>
     </div>
   );
 }
 
-function ParadoxMakerMockup({ p }: { p: Project }) {
+function ParadoxMakerMockup() {
   const cards = [
     { tag: "No Direct Match", tone: "emerald" as const },
     { tag: "No Direct Match", tone: "emerald" as const },
@@ -161,14 +148,11 @@ function ParadoxMakerMockup({ p }: { p: Project }) {
           </div>
         ))}
       </div>
-      <div>
-        <LaunchButton href={p.liveUrl} />
-      </div>
     </div>
   );
 }
 
-function POLensMockup({ p }: { p: Project }) {
+function POLensMockup() {
   const rows = [
     { sku: "APX-WP-100BK", flags: [] as string[] },
     { sku: "DRV-IMP20V", flags: ["PRICE", "AMT"] },
@@ -226,15 +210,6 @@ function POLensMockup({ p }: { p: Project }) {
           ))}
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2">
-        <LaunchButton href={p.liveUrl} />
-        <span className="inline-flex items-center gap-1 rounded-lg border border-neutral-400 bg-white px-2.5 py-1.5 text-xs font-semibold">
-          <Mail className="size-3.5" /> Vendor Dispute Email
-        </span>
-        <span className="hidden items-center gap-1 rounded-lg border border-neutral-400 bg-white px-2.5 py-1.5 text-xs font-semibold sm:inline-flex">
-          <FileSpreadsheet className="size-3.5" /> CSV · XLSX
-        </span>
-      </div>
     </div>
   );
 }
@@ -251,17 +226,31 @@ function GenericMockup({ p }: { p: Project }) {
           <Pill key={t}>{t}</Pill>
         ))}
       </div>
-      <div>
-        <LaunchButton href={p.liveUrl} />
-      </div>
     </div>
   );
 }
 
+/** Click-anywhere link over a preview (live embed or UI mockup): opens the live app. */
+function OpenAppOverlay({ project }: { project: Project }) {
+  return (
+    <a
+      href={project.liveUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open ${project.title} live app`}
+      className="group absolute inset-0 flex items-end justify-end p-3"
+    >
+      <span className="inline-flex translate-y-1 items-center gap-1 rounded-lg bg-neutral-950 px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-md transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+        Launch Live App <ArrowUpRight className="size-3.5" />
+      </span>
+    </a>
+  );
+}
+
 function Mockup({ p }: { p: Project }) {
-  if (p.id === "statement-lens") return <StatementLensMockup p={p} />;
-  if (p.id === "paradox-maker") return <ParadoxMakerMockup p={p} />;
-  if (p.id === "po-lens") return <POLensMockup p={p} />;
+  if (p.id === "statement-lens") return <StatementLensMockup />;
+  if (p.id === "paradox-maker") return <ParadoxMakerMockup />;
+  if (p.id === "po-lens") return <POLensMockup />;
   return <GenericMockup p={p} />;
 }
 
@@ -393,18 +382,7 @@ export default function LiveAppPreview({
               className="pointer-events-none absolute top-0 left-0 origin-top-left border-0"
               style={{ width: DESKTOP_W, height: DESKTOP_H, transform: `scale(${scale})` }}
             />
-            {/* Click-through overlay: keeps page scroll smooth and opens the real app */}
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Open ${project.title} live app`}
-              className="group absolute inset-0 flex items-end justify-end p-3"
-            >
-              <span className="inline-flex translate-y-1 items-center gap-1 rounded-lg bg-neutral-950 px-3 py-1.5 text-xs font-semibold text-white opacity-0 shadow-md transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:opacity-100">
-                Launch Live App <ArrowUpRight className="size-3.5" />
-              </span>
-            </a>
+            <OpenAppOverlay project={project} />
           </div>
         )}
 
@@ -434,6 +412,7 @@ export default function LiveAppPreview({
         {mode === "preview" && (
           <div className="relative sm:absolute sm:inset-0">
             <Mockup p={project} />
+            <OpenAppOverlay project={project} />
           </div>
         )}
       </div>
