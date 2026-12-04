@@ -265,7 +265,8 @@ export default function LiveAppPreview({
   embeddable?: boolean;
 }) {
   const host = project.liveUrl.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const [mode, setMode] = useState<Mode>(embeddable ? "embed" : "preview");
+  // Cards open on the UI Preview; the live iframe only loads once a visitor picks "Live Embed".
+  const [mode, setMode] = useState<Mode>("preview");
   const [status, setStatus] = useState<Status>(embeddable ? "idle" : "blocked");
   const [box, setBox] = useState({ w: 520, h: 272 });
   const userChose = useRef(false);
@@ -374,6 +375,7 @@ export default function LiveAppPreview({
               title={`${project.title} live landing page`}
               loading="lazy"
               sandbox="allow-scripts allow-same-origin allow-forms"
+              allow="clipboard-write"
               referrerPolicy="strict-origin-when-cross-origin"
               tabIndex={-1}
               onLoad={() => setStatus("loaded")}
