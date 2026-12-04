@@ -23,6 +23,13 @@ export default function PortfolioShell({ children }: { children: ReactNode }) {
                 gunukim.com are the intellectual property of Gunu Kim. AI Assistant responses are synthesized from
                 documented resume and project records for recruiting evaluation purposes only.
               </p>
+              <p className="mt-1 leading-relaxed text-neutral-900">
+                Terms &amp; Privacy: This site and its AI Assistant are provided for portfolio and demonstration
+                purposes only, with no warranty of any kind. Automated scraping, bulk querying, or attempts to bypass
+                the assistant&apos;s safeguards are prohibited. Chat messages are sent to Google Gemini to generate
+                replies and are not stored by this site; anonymous, cookie-free page-view analytics are collected via
+                Vercel Analytics.
+              </p>
             </footer>
           </main>
 

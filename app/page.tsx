@@ -296,7 +296,7 @@ export default async function Home() {
             </section>
 
             {/* AI projects */}
-            <section id="ai-projects" className="scroll-mt-20 space-y-6">
+            <section id="ai-projects" className="scroll-mt-32 space-y-6 md:scroll-mt-20">
               <SectionHeading
                 title="AI Projects"
                 subtitle="Practical AI tools independently designed and built by Gunu Kim for this portfolio — inspired by real operational bottlenecks, with safe sample data included."
@@ -311,7 +311,7 @@ export default async function Home() {
 
             {/* Pipeline */}
             {pipeline.length > 0 && (
-              <section id="pipeline" className="scroll-mt-20 space-y-6">
+              <section id="pipeline" className="scroll-mt-32 space-y-6 md:scroll-mt-20">
                 <SectionHeading title="Upcoming Pipeline" subtitle="Currently in development." />
                 <div className="grid gap-4 md:grid-cols-2">
                   {pipeline.map((p) => (
@@ -322,7 +322,7 @@ export default async function Home() {
             )}
 
             {/* Experience */}
-            <section id="experience" className="scroll-mt-20 space-y-6">
+            <section id="experience" className="scroll-mt-32 space-y-6 md:scroll-mt-20">
               <SectionHeading title="Career Experience" />
               <ol className={`${card} space-y-7 p-6 sm:p-8`}>
                 {experience.map((e) => (
@@ -347,7 +347,7 @@ export default async function Home() {
             </section>
 
             {/* Certifications & education */}
-            <section id="certifications" className="scroll-mt-20 space-y-6">
+            <section id="certifications" className="scroll-mt-32 space-y-6 md:scroll-mt-20">
               <SectionHeading title="Certifications & Education" />
               <div className="grid gap-4 md:grid-cols-3">
                 <div className={`${card} p-5 text-sm`}>
@@ -377,7 +377,7 @@ export default async function Home() {
             </section>
 
             {/* Playbook */}
-            <section id="playbook" className="scroll-mt-20 space-y-6">
+            <section id="playbook" className="scroll-mt-32 space-y-6 md:scroll-mt-20">
               <SectionHeading
                 title="Operational Playbook"
                 subtitle="How I approach problems, quality, and teams."

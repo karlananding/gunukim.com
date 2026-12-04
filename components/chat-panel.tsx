@@ -32,31 +32,37 @@ function renderInline(text: string): ReactNode[] {
       return <strong key={i} className="font-semibold text-black">{part.slice(2, -2)}</strong>;
     }
     if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      const inner = part.slice(1, -1);
+      // The model sometimes wraps URLs in backticks; keep them clickable.
+      if (/^https?:\/\/\S+$/.test(inner)) return renderLink(inner, i);
       return (
         <code key={i} className="rounded border border-neutral-300 bg-stone-100 px-1 font-mono text-xs text-black">
-          {part.slice(1, -1)}
+          {inner}
         </code>
       );
     }
-    if (/^https?:\/\//.test(part)) {
-      const url = part.replace(/[.,;:]+$/, "");
-      const trail = part.slice(url.length);
-      return (
-        <Fragment key={i}>
-          <a
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="break-all font-medium text-amber-900 underline underline-offset-2 hover:text-black"
-          >
-            {url}
-          </a>
-          {trail}
-        </Fragment>
-      );
-    }
+    if (/^https?:\/\//.test(part)) return renderLink(part, i);
     return <Fragment key={i}>{part}</Fragment>;
   });
+}
+
+/** External link for an http(s) URL; trailing punctuation stays outside the link. */
+function renderLink(raw: string, key: number): ReactNode {
+  const url = raw.replace(/[.,;:]+$/, "");
+  const trail = raw.slice(url.length);
+  return (
+    <Fragment key={key}>
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="break-all font-medium text-amber-900 underline underline-offset-2 hover:text-black"
+      >
+        {url}
+      </a>
+      {trail}
+    </Fragment>
+  );
 }
 
 function Formatted({ text }: { text: string }) {
@@ -181,7 +187,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
       id="assistant"
       data-spotlight={spotlight || undefined}
       aria-label="Gunu Kim AI portfolio assistant"
-      className={`flex min-h-0 scroll-mt-20 scroll-mb-6 flex-col overflow-hidden rounded-2xl border border-neutral-300 bg-card transition-all duration-300 ${
+      className={`flex min-h-0 scroll-mt-32 scroll-mb-6 md:scroll-mt-20 flex-col overflow-hidden rounded-2xl border border-neutral-300 bg-card transition-all duration-300 ${
         spotlight ? "shadow-[0_0_30px_rgba(245,158,11,0.45)] ring-4 ring-amber-500" : "shadow-sm"
       } ${className}`}
     >
@@ -288,7 +294,7 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           e.preventDefault();
           send(input);
         }}
-        className="flex items-end gap-2 border-t border-neutral-300 bg-card p-3"
+        className="flex items-end gap-2 border-t border-neutral-300 bg-card px-3 pt-3 pb-2"
       >
         <textarea
           ref={inputRef}
@@ -319,6 +325,9 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
           {loading ? <LoaderCircle className="size-4 animate-spin" /> : <Send className="size-4" />}
         </button>
       </form>
+      <p className="shrink-0 bg-card px-3 pb-2 text-[11px] leading-snug text-neutral-800">
+        Please don&apos;t share personal or confidential information. Messages aren&apos;t stored by this site.
+      </p>
     </section>
   );
 }

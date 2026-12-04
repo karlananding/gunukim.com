@@ -344,7 +344,7 @@ export default function LiveAppPreview({
               role="tab"
               aria-selected={mode === m}
               onClick={() => choose(m)}
-              className={`rounded-full px-2 py-0.5 ${mode === m ? "bg-neutral-950 text-white" : "text-black hover:bg-stone-100"}`}
+              className={`min-h-6 rounded-full px-2 py-1 ${mode === m ? "bg-neutral-950 text-white" : "text-black hover:bg-stone-100"}`}
             >
               {m === "embed" ? "Live Embed" : "UI Preview"}
             </button>

@@ -41,6 +41,15 @@ export default function SiteNav() {
           <Download className="size-4" /> Resume
         </a>
       </nav>
+
+      {/* Phones: section links get their own row (they don't fit beside the logo + Resume). */}
+      <div className="flex justify-center gap-1 border-t border-neutral-200 px-3 py-1 text-sm md:hidden">
+        {SECTIONS.map((s) => (
+          <SectionLink key={s.id} id={s.id} className={`${linkCls} py-2`}>
+            {s.label}
+          </SectionLink>
+        ))}
+      </div>
     </header>
   );
 }
