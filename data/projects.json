@@ -1,40 +1,5 @@
 [
   {
-    "id": "statement-lens",
-    "title": "Statement Lens",
-    "status": "Live",
-    "tagline": "AI-powered financial statement parser and 1-page audit dashboard with zero-storage browser privacy.",
-    "liveUrl": "https://statementlens.gunukim.com",
-    "githubUrl": "https://github.com/karlananding",
-    "problemSolved": "Manual reconciliation of multi-bank credit card statements and expense logs is slow and error-prone. Built to help operations and finance teams spot high-value transactions ($300+) and duplicate charges in seconds without uploading sensitive PII to external servers.",
-    "designIntent": "Combines a zero-storage browser architecture, predictive 1/N progress pacing, and interactive donut-chart filtering with merchant-grouped Summary views so hiring managers and analysts can evaluate real-world AI workflow design risk-free.",
-    "keyFeatures": [
-      "Consistent multi-bank statement parsing powered by Gemini Structured Outputs",
-      "Automated anomaly flagging for high-value ($300+) and duplicate merchant/amount charges",
-      "Interactive category donut-chart filtering and merchant-grouped Summary aggregation",
-      "Built-in sample statement data and print-optimized 1-page PDF audit report"
-    ],
-    "techStack": [
-      "Gemini 3.8 Flash",
-      "Claude Code",
-      "Vite + React",
-      "Vercel"
-    ],
-    "competencies": [
-      "Predictive UX Pacing (1/N Progress)",
-      "Zero-Storage Browser Privacy & PII Protection",
-      "Graceful Capacity & Error Handling",
-      "Interactive Visual Filtering & Merchant Aggregation",
-      "Print-Optimized Audit Reporting",
-      "Portfolio Legal & IP Governance"
-    ],
-    "recruiterTestGuide": [
-      "Open Statement Lens and click the Sample Statement option to test safely without uploading personal files.",
-      "Click segments on the Spending by Category donut chart to filter transactions dynamically.",
-      "Review the Suspicious / Flagged Transactions section for $300+ and duplicate alerts, then preview the 1-page PDF print layout."
-    ]
-  },
-  {
     "id": "po-lens",
     "title": "PO Lens",
     "status": "Live",
@@ -188,5 +153,40 @@
       "Cross-Functional Accountability Tracking"
     ],
     "recruiterTestGuide": []
+  },
+  {
+    "id": "statement-lens",
+    "title": "Statement Lens",
+    "status": "Live",
+    "tagline": "Instant sample-mode spending dashboard and flagged-charge audit—no API key needed.",
+    "liveUrl": "https://statementlens.gunukim.com",
+    "githubUrl": "https://github.com/karlananding",
+    "problemSolved": "Manual reconciliation of multi-bank credit card statements and expense logs is slow and error-prone. Statement Lens lets operations and finance teams spot high-value transactions ($300+) and duplicate charges in seconds. Visitors can explore the full interactive dashboard and suspicious-transaction audit immediately with the built-in Sample Statement—a fictional statement that needs no personal data and no API key. Analyzing a real statement is optional and uses the visitor's own Gemini key, with card and SSN patterns masked in the browser and nothing stored on any server.",
+    "designIntent": "Built so hiring managers and analysts can evaluate real-world AI workflow design risk-free: a one-click Sample Statement mode with zero setup, a zero-storage browser architecture, predictive 1/N progress pacing, and interactive donut-chart filtering with merchant-grouped Summary views.",
+    "keyFeatures": [
+      "One-click Sample Statement mode: the full dashboard and audit with no API key or personal data",
+      "Automated anomaly flagging for high-value ($300+) and duplicate merchant/amount charges",
+      "Interactive category donut-chart filtering and merchant-grouped Summary aggregation",
+      "Optional live analysis of real statements via Gemini Structured Outputs, plus a print-optimized 1-page PDF audit report"
+    ],
+    "techStack": [
+      "Gemini 3.8 Flash",
+      "Claude Code",
+      "Vite + React",
+      "Vercel"
+    ],
+    "competencies": [
+      "Predictive UX Pacing (1/N Progress)",
+      "Zero-Storage Browser Privacy & PII Protection",
+      "Graceful Capacity & Error Handling",
+      "Interactive Visual Filtering & Merchant Aggregation",
+      "Print-Optimized Audit Reporting",
+      "Portfolio Legal & IP Governance"
+    ],
+    "recruiterTestGuide": [
+      "Open Statement Lens and click Try Sample Statement—the full dashboard loads instantly with a fictional statement, no API key or personal data required.",
+      "Click segments on the Spending by Category donut chart to filter transactions dynamically.",
+      "Review the Suspicious / Flagged Transactions section for $300+ and duplicate alerts, then preview the 1-page PDF print layout."
+    ]
   }
 ]
