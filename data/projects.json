@@ -37,6 +37,43 @@
     ]
   },
   {
+    "id": "page2sheet",
+    "title": "Page2Sheet",
+    "status": "Live",
+    "tagline": "Verified B2B vendor & lead intelligence from any company website, straight to Google Sheets—with a human reviewing every row.",
+    "liveUrl": "https://page2sheet.gunukim.com",
+    "demoUrl": "https://page2sheet.gunukim.com/#demo",
+    "githubUrl": "https://github.com/karlananding",
+    "problemSolved": "In purchasing and operations, qualifying a new vendor meant hours of repetitive manual work: finding candidates, hunting across About, Contact, FAQ and Privacy subpages for emails, street addresses and MOQs, then separately checking whether the company is legitimate, with no record of where each value came from. Page2Sheet turns that routine into one click from any company website: it discovers the relevant subpages, extracts the fields the user chose, cross-checks the company against official registries, links every value to its evidence, and logs one reviewed row to a Google Sheet. Built from Gunu's hands-on Operations and Purchasing experience sourcing and vetting vendors.",
+    "designIntent": "Intentional human-in-the-loop (HITL) design: end-to-end vendor scraping could be fully automated, but vendor selection is a sensitive, high-stakes business decision, so Page2Sheet automates extraction, registry cross-checking and citation linking while keeping a fast, transparent human review before anything is saved to the pipeline. Gemini answers only from page text it was given (never inventing an email), and an entity resolution gate (Exact / Ambiguous / No Match) stops a similarly named registry record from being counted as a false-positive match.",
+    "keyFeatures": [
+      "Sitemap-first automated discovery: scans robots.txt, /sitemap.xml (including child sitemap indexes) and multi-line footer blocks to surface hidden corporate and contact pages, with 'Contact Form Only' handling when no email exists",
+      "Official registry cross-grounding: resolves each company's country jurisdiction and cross-checks website claims against government registries, stock exchanges and BBB records using Gemini with Google Search grounding, behind an Exact / Ambiguous entity resolution gate",
+      "HITL ↗ Source jump & live highlight: every extracted field links to its exact source page, auto-scrolling to and highlighting the supporting text on the live site",
+      "One-click Google Sheets sync once verification finishes: firmographics, fit rating, legitimacy status and summary, registry proof URLs and field source URLs in one clean row"
+    ],
+    "techStack": [
+      "Chrome Extension (Manifest V3)",
+      "Node.js / Express + TypeScript",
+      "Gemini API + Google Search Grounding",
+      "Google Sheets API",
+      "Next.js showcase (Vercel)"
+    ],
+    "competencies": [
+      "Vendor Sourcing & Due Diligence",
+      "Human-in-the-Loop AI Design",
+      "Search Grounding & Citation Integrity",
+      "Entity Resolution & False-Positive Control",
+      "Multi-Page Web Data Extraction",
+      "Procurement Workflow Automation"
+    ],
+    "recruiterTestGuide": [
+      "Open page2sheet.gunukim.com and watch the 90-second narrated demo: one click extracts a vendor's company details, contact email and address from across its subpages.",
+      "Note the legitimacy check: the company is matched to official registry records in its own country, with an Exact / Ambiguous entity match shown before anything counts as Verified.",
+      "Watch a ↗ Source link jump to the live page and highlight the evidence, then see the reviewed row land in Google Sheets with fit rating, verification status and proof links."
+    ]
+  },
+  {
     "id": "paradox-maker",
     "title": "Paradox Maker",
     "status": "Live",

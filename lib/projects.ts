@@ -6,6 +6,8 @@ export type Project = {
   status: string;
   tagline: string;
   liveUrl: string;
+  /** Optional link to a recorded product demo (e.g. a narrated walkthrough video). */
+  demoUrl?: string;
   /** True for this site itself: render a static snapshot instead of an iframe of itself. */
   isSelfHosted?: boolean;
   githubUrl: string;

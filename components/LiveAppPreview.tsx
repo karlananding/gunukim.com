@@ -4,11 +4,13 @@ import {
   AlertTriangle,
   ArrowUpRight,
   ClipboardCheck,
+  FileSpreadsheet,
   Lock,
   MonitorPlay,
   ScanSearch,
   ShieldCheck,
   Sparkles,
+  UserCheck,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PREVIEW_FRAME_CLS } from "@/lib/preview";
@@ -212,6 +214,56 @@ function POLensMockup() {
   );
 }
 
+function Page2SheetMockup() {
+  const fields = [
+    { label: "Company Name", value: "Acme Textiles S.A." },
+    { label: "Location", value: "Blvd. Industrial 1116, MX" },
+    { label: "Contact Email", value: "sales@acme-textiles.example" },
+  ];
+  return (
+    <div className="flex h-full flex-col gap-2 bg-[#faf9f6] p-3 text-black sm:p-4">
+      <div className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-sm font-bold">
+          <FileSpreadsheet className="size-4" /> Page2Sheet
+        </span>
+        <Pill tone="amber">
+          <UserCheck className="size-3" /> Human-in-the-Loop
+        </Pill>
+      </div>
+      <div>
+        <p className="text-base font-bold leading-tight sm:text-lg">Verified vendor intel, straight to Sheets</p>
+        <p className="mt-0.5 text-xs text-neutral-900">
+          Sitemap-first discovery, registry cross-grounding, and a source link for every field.
+        </p>
+      </div>
+      <div className="grid min-h-0 flex-1 grid-cols-5 grid-rows-[minmax(0,1fr)] gap-2">
+        <div className="col-span-3 flex min-h-0 flex-col gap-1 overflow-hidden rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
+          <p className="font-semibold">Review before saving</p>
+          {fields.map((f) => (
+            <div key={f.label} className="rounded border border-neutral-300 px-1.5 py-1">
+              <div className="flex items-center justify-between gap-1 text-[10px] font-semibold">
+                <span className="truncate">{f.label}</span>
+                <span className="shrink-0 text-amber-800">↗ Source</span>
+              </div>
+              <p className="truncate text-[10px] text-neutral-900">{f.value}</p>
+            </div>
+          ))}
+        </div>
+        <div className="col-span-2 flex min-h-0 flex-col gap-1.5 overflow-hidden rounded-lg border border-neutral-300 bg-white p-2 text-[11px]">
+          <p className="font-semibold">Legitimacy</p>
+          <div>
+            <Pill tone="emerald">
+              <ShieldCheck className="size-3" /> Verified
+            </Pill>
+          </div>
+          <p className="text-[10px] text-neutral-800">Entity match: Exact</p>
+          <p className="mt-auto text-[10px] text-neutral-800">Illustrative sample layout</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function GenericMockup({ p }: { p: Project }) {
   return (
     <div className="flex h-full flex-col justify-between gap-3 bg-[#faf9f6] p-5 text-black">
@@ -249,6 +301,7 @@ function Mockup({ p }: { p: Project }) {
   if (p.id === "statement-lens") return <StatementLensMockup />;
   if (p.id === "paradox-maker") return <ParadoxMakerMockup />;
   if (p.id === "po-lens") return <POLensMockup />;
+  if (p.id === "page2sheet") return <Page2SheetMockup />;
   return <GenericMockup p={p} />;
 }
 

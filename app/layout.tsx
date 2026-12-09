@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.gunukim.com"),
   title: "Gunu Kim — Operations Generalist & AI Operations Builder",
   description:
-    "Portfolio hub of Gunu Kim: 4+ years of operations leadership plus practical AI tools like Statement Lens, PO Lens, and Paradox Maker. Ask the AI assistant about his experience.",
+    "Portfolio hub of Gunu Kim: 4+ years of operations leadership plus practical AI tools like Statement Lens, PO Lens, Page2Sheet, and Paradox Maker. Ask the AI assistant about his experience.",
   openGraph: {
     title: "Gunu Kim — Operations Generalist & AI Operations Builder",
     description:

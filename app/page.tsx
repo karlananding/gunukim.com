@@ -10,6 +10,7 @@ import {
   Mail,
   MapPin,
   MessageCircle,
+  MonitorPlay,
   Network,
   Phone,
   ShieldCheck,
@@ -149,9 +150,22 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
               <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} h-11`}>
                 Launch app <ExternalLink className="size-4" />
               </a>
-              <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={`${btnSecondary} h-11`}>
-                <Code className="size-4" /> Source
-              </a>
+              {/* Two buttons per card keep action rows aligned; a demo takes Source's slot (Source moves into Details). */}
+              {p.demoUrl ? (
+                <a
+                  href={p.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Watch the ${p.title} demo video`}
+                  className={`${btnSecondary} h-11`}
+                >
+                  <MonitorPlay className="size-4" /> Watch demo
+                </a>
+              ) : (
+                <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={`${btnSecondary} h-11`}>
+                  <Code className="size-4" /> Source
+                </a>
+              )}
             </>
           )}
         </div>
@@ -203,6 +217,17 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
                 ))}
               </ol>
             </div>
+          )}
+
+          {p.demoUrl && !p.isSelfHosted && (
+            <a
+              href={p.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-black underline decoration-accent underline-offset-4 hover:decoration-black"
+            >
+              <Code className="size-4" /> Source on GitHub
+            </a>
           )}
         </ProjectDetails>
       </div>

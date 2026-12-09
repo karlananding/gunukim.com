@@ -15,7 +15,7 @@ const CSP = [
   "img-src 'self' data: blob:",
   "font-src 'self'",
   "connect-src 'self'",
-  "frame-src https://statementlens.gunukim.com https://paradoxmaker.gunukim.com https://polens.gunukim.com",
+  "frame-src https://statementlens.gunukim.com https://paradoxmaker.gunukim.com https://polens.gunukim.com https://page2sheet.gunukim.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

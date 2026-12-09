@@ -12,6 +12,30 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["next", "start", "-p", "3100"],
       "port": 3100
+    },
+    {
+      "name": "reincarnation-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/App_Portforlios/project-reincarnation", "run", "dev", "--", "--port", "5199", "--strictPort"],
+      "port": 5199
+    },
+    {
+      "name": "po-lens-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/App_Portforlios/po-lens", "run", "dev", "--", "--port", "3200"],
+      "port": 3200
+    },
+    {
+      "name": "po-lens-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/App_Portforlios/po-lens", "run", "start", "--", "--port", "3201"],
+      "port": 3201
+    },
+    {
+      "name": "roll-the-life-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "D:/App_Game/Roll-the-Life", "run", "dev", "--", "--port", "5310", "--strictPort"],
+      "port": 5310
     }
   ]
 }
