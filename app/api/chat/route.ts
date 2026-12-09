@@ -131,7 +131,8 @@ export async function POST(request: Request) {
       contents,
       config: {
         systemInstruction,
-        temperature: 0.3,
+        // Low temperature keeps answers close to the grounding sources.
+        temperature: 0.1,
         // Thinking tokens count toward maxOutputTokens; LOW keeps them bounded.
         thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
         maxOutputTokens: MAX_OUTPUT_TOKENS,
