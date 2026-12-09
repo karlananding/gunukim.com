@@ -27,7 +27,7 @@ const RESUME_PDF = "/Gunu_Kim_Resume.pdf";
 const EMAIL = "karlananding@gmail.com";
 const PHONE = "201-973-8808";
 const GITHUB = "https://github.com/karlananding";
-const LINKEDIN = "https://www.linkedin.com/in/gunu-kim-757a792aa";
+const LINKEDIN = "https://www.linkedin.com/in/gunukim/";
 
 const liveApps = projects.filter((p) => p.liveUrl);
 const pipeline = projects.filter((p) => !p.liveUrl);
@@ -45,11 +45,11 @@ const experience = [
     org: "Oradell International Corp · Moonachie, NJ",
     dates: "Jul 2022 – Jul 2026",
     points: [
-      "Audited cross-departmental workflows and deployed AI-assisted automation, cutting task execution time by 20%.",
-      "Used AI tools and advanced Excel to streamline workflows and train staff, reducing labor costs by ~10%.",
-      "Tracked A/R balances, payment histories, and sales trends, lowering customer write-offs by 5%.",
-      "Bridged Purchasing, Accounting, Design, Sales, and Warehouse — order timing, forecasting, ETAs, shipping costs.",
-      "Analyzed sales by state, category, and rep; built training manuals and turned conflicts into process fixes.",
+      "Reviewed each department's workflows and automated repetitive tasks with AI tools, cutting task time by 20%.",
+      "Used AI tools and advanced Excel to automate tasks and train employees, reducing hiring needs and labor costs by ~10%.",
+      "Listed key customers' A/R balances, payment histories, and sales performance, reducing write-offs by 5%.",
+      "Monitored purchasing — order timing, quantities, demand, ETAs, shipping costs, and discontinuation planning.",
+      "Analyzed sales by state, category, and rep; monitored performance, coached employees, and resolved conflicts.",
     ],
   },
   {
@@ -61,10 +61,10 @@ const experience = [
     ],
   },
   {
-    role: "Executive Assistant Intern",
+    role: "Executive Assistant",
     org: "Oradell International Corp · Moonachie, NJ",
     dates: "Jan 2017 – Jan 2018",
-    points: ["Reviewed system reports, analyzed operational and sales data, and prepared executive briefings."],
+    points: ["Reviewed system reports, analyzed business data, and prepared management reports to support decision-making."],
   },
 ];
 
@@ -281,7 +281,7 @@ export default async function Home() {
               </p>
               <h1 className="mt-4 text-4xl font-bold tracking-tight text-black sm:text-5xl">Gunu Kim</h1>
               <p className="mt-2 text-lg font-semibold text-neutral-950 sm:text-xl">
-                Operations Generalist · Assistant Manager · AI Operations Builder
+                Operations Generalist · Business Development · Process Automation Specialist
               </p>
               <p className="mt-5 max-w-3xl leading-relaxed text-neutral-900">
                 4+ years running end-to-end operations across purchasing, A/R, sales analytics, inventory, and
@@ -385,16 +385,16 @@ export default async function Home() {
               <div className="grid gap-4 md:grid-cols-3">
                 <div className={`${card} p-5 text-sm`}>
                   <h3 className="flex items-center gap-2 font-semibold text-black">
-                    <Award className="size-4 text-accent" /> Certifications
+                    <Award className="size-4 text-accent" /> Certification
                   </h3>
-                  <p className="mt-2 text-neutral-950">Google AI Professional Certificate</p>
-                  <p className="mt-1 text-neutral-950">Google Cloud Generative AI Leader</p>
+                  <p className="mt-2 text-neutral-950">Google Cloud Generative AI Leader</p>
+                  <p className="mt-1 text-neutral-900">Valid through Nov 2029</p>
                 </div>
                 <div className={`${card} p-5 text-sm`}>
                   <h3 className="flex items-center gap-2 font-semibold text-black">
                     <GraduationCap className="size-4 text-accent" /> Education &amp; Service
                   </h3>
-                  <p className="mt-2 text-neutral-950">B.A. Economics &amp; International Trading — Hannam University (2011–2017)</p>
+                  <p className="mt-2 text-neutral-950">B.A. Economics &amp; International Trade — Hannam University (2011–2017)</p>
                   <p className="mt-1 text-neutral-900">Assistant Drill Instructor, 20th Division, ROK Army (2012–2013)</p>
                 </div>
                 <div className={`${card} p-5 text-sm`}>
@@ -404,7 +404,7 @@ export default async function Home() {
                   <p className="mt-2 text-neutral-950">
                     Gemini API, Google AI Studio, Claude Code, Next.js/React, Vercel, Advanced Excel
                   </p>
-                  <p className="mt-1 text-neutral-900">Bilingual: English &amp; Korean</p>
+                  <p className="mt-1 text-neutral-900">English (Fluent) · Korean (Native)</p>
                 </div>
               </div>
             </section>

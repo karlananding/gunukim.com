@@ -3,7 +3,7 @@
     "category": "Operations & Leadership",
     "items": [
       { "label": "20% time & 10% cost savings", "prompt": "How did Gunu reduce workflow execution time by 20% and labor costs by 10%?" },
-      { "label": "Leading cross-functional teams", "prompt": "How did Gunu lead daily operations across Sales, Purchasing, Accounting, Design, and Warehouse teams?" },
+      { "label": "Leading & developing employees", "prompt": "How did Gunu monitor employee performance, resolve conflicts, and strengthen communication across departments?" },
       { "label": "Purchasing & A/R write-offs", "prompt": "How does Gunu approach vendor management, purchasing, and AR write-off reduction?" },
       { "label": "Target roles in NYC/NJ", "prompt": "What types of Operations or Business Process roles is Gunu targeting in NYC/NJ?" }
     ]
@@ -29,7 +29,7 @@
   {
     "category": "Credentials & Availability",
     "items": [
-      { "label": "AI certifications in practice", "prompt": "What AI certifications has Gunu earned, and how does he apply them in operations?" },
+      { "label": "AI certification in practice", "prompt": "What AI certification has Gunu earned, and how does he apply AI in operations?" },
       { "label": "Work authorization & availability", "prompt": "What is Gunu's work authorization status and availability for NYC/NJ roles?" }
     ]
   }

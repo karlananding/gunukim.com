@@ -1,16 +1,16 @@
 # Gunu Kim
-**Operations Generalist | Assistant Manager | AI Operations Builder**
+**Operations Generalist | Business Development | Process Automation Specialist**
 - **Location:** Palisades Park, NJ (Open to On-site, Hybrid, and Remote roles in NYC/NJ & nationwide)
 - **Work Authorization:** U.S. Permanent Resident (No sponsorship required)
 - **Contact:** karlananding@gmail.com | 201-973-8808
 - **Portfolio Hub:** https://gunukim.com
 - **GitHub:** https://github.com/karlananding
-- **LinkedIn:** https://www.linkedin.com/in/gunu-kim-757a792aa
+- **LinkedIn:** https://www.linkedin.com/in/gunukim/
 
 ---
 
 ## Executive Summary
-Results-driven Operations Generalist and General Manager with 4+ years of end-to-end operational leadership across purchasing, accounting (A/R), sales analytics, inventory, and warehouse coordination. Proven track record of cutting departmental task time by 20%, reducing labor costs by 10%, and lowering customer write-offs by 5% through process standardization, advanced Excel modeling, and practical AI integration. Combines hands-on cross-functional management with modern AI prototyping (Gemini, Claude Code, React/Next.js) to turn everyday operational bottlenecks into auditable, scalable software tools.
+Operations Generalist and General Manager of Operations with 4+ years of operational leadership across purchasing and inventory planning, A/R, sales data analysis, cost management, and employee performance. Reduced task spending time by 20% through AI-powered automation, cut hiring needs and labor costs by approximately 10%, and reduced customer-related write-offs by 5%. Builds and deploys working AI & automation prototypes (PO Lens, Page2Sheet, Statement Lens, Paradox Maker, and this portfolio's AI Resume Assistant) that target everyday operational, purchasing, and accounting bottlenecks.
 
 ---
 
@@ -18,37 +18,48 @@ Results-driven Operations Generalist and General Manager with 4+ years of end-to
 
 ### General Manager of Operations | Oradell International Corp (Moonachie, NJ)
 **July 2022 – July 2026**
-- **Process Automation & Efficiency:** Audited cross-departmental workflows and deployed AI-assisted automation for repetitive administrative and reporting tasks, reducing overall task execution time by **20%**.
-- **Labor Cost Optimization & Resource Reallocation:** Leveraged AI tools and advanced Excel functions to streamline workflows and train staff, reducing hiring needs and labor costs by approximately **10%** and reallocating those savings to support Sales Department growth.
-- **A/R & Credit Risk Management:** Tracked key customer accounts receivable balances, payment histories, and sales trends, reducing customer-related write-offs by **5%**.
-- **Cross-Functional Operations:** Directed daily operations bridging Purchasing, Accounting, Design, Sales, and Warehouse teams—managing order timing, demand forecasting, ETAs, shipping costs, and product discontinuation schedules.
-- **Sales & Performance Analytics:** Analyzed sales performance by state, product category, and sales representative to uncover growth opportunities and resolve regional bottlenecks.
-- **Team Leadership & Conflict Resolution:** Monitored employee attendance and KPIs, built step-by-step training manuals, and mediated inter-departmental and interpersonal conflicts into structured procedural improvements.
+- **Process Automation & Efficiency:** Reviewed each department's workflows and implemented automation for repetitive tasks with AI tools, reducing task spending time by **20%**.
+- **Operational & Cost Management:** Monitored daily operations, identified inefficiencies, reduced unnecessary expenses, and optimized cost structures.
+- **Labor Cost Optimization:** Used AI tools and advanced Excel functions to automate repetitive tasks and train employees. Reduced hiring needs and labor costs by approximately **10%**, rebalancing the savings to the Sales Department.
+- **Sales Data Analysis:** Analyzed sales data by state, product category, and sales representative to identify trends, operational issues, and growth opportunities.
+- **Purchasing & Inventory Planning:** Monitored purchasing activities, including order timing, quantities, product demand, ETAs, shipping costs, and product discontinuation planning.
+- **A/R & Customer Analysis:** Listed key customers' A/R balances, payment histories, and sales performance. Reduced customer-related write-offs by **5%**.
+- **Conflict & Issue Resolution:** Managed employee conflicts, urgent situations, and unexpected operational issues.
+- **Employee Performance Monitor:** Monitored attendance and performance. Provided individualized training, feedback, and guidance to improve employee productivity.
+- **Employee Communication & Engagement:** Held departmental and individual meetings to identify teams' and employees' concerns and strengthen communication across departments.
 
 ### Career Development & Immigration Transition (U.S. Permanent Residency & ESL)
 **February 2018 – June 2022**
 - Completed intensive English as a Second Language (ESL) coursework and navigated the U.S. Permanent Residency process with company sponsorship and recommendation from Oradell International Corp prior to returning in a full-time operational leadership capacity.
 
-### Executive Assistant Intern | Oradell International Corp (Moonachie, NJ)
+### Executive Assistant | Oradell International Corp (Moonachie, NJ)
 **January 2017 – January 2018**
-- Reviewed system reports, analyzed operational and sales data, and prepared executive management briefings to support strategic decision-making.
+- **Business Data Analysis & Reporting:** Reviewed system reports, analyzed business data, and prepared management reports to support decision-making and identify areas for improvement.
+
+---
+
+## AI & Automation Projects (Working Prototypes)
+*Built and tested practical web applications to demonstrate how custom AI workflows can eliminate everyday operational, purchasing, and accounting bottlenecks.*
+- **PO Lens — Automated B2B Purchase Order & Invoice Reconciliation** (https://polens.gunukim.com): Built and deployed a Purchase Order & Invoice Reconciliation prototype that parses Purchase Orders, receiving logs, and vendor invoices, diagnoses variances, and automatically drafts vendor dispute emails.
+- **Statement Lens — Financial Statement & Expense Analyzer** (https://statementlens.gunukim.com): Built a financial statement analyzer that masks personal data, groups spending by category and merchant, and exports Excel-ready CSV files for fast expense auditing and reconciliation.
+- **Interactive Portfolio Hub & AI Resume Assistant** (https://gunukim.com): Designed and built an AI resume chatbot for this portfolio website that answers recruiter questions directly from Gunu's work history, complete with built-in security and usage limits.
+- **Paradox Maker — Cross-Domain Strategic Ideation Engine** (https://paradoxmaker.gunukim.com): Built an AI brainstorming tool that combines live web search with smart filtering to generate fresh business ideas, complete with built-in safety and usage limits.
+- **Page2Sheet — Verified B2B Vendor & Lead Intelligence Tool** (https://page2sheet.gunukim.com): Built and deployed a vendor research tool that extracts company data via sitemaps, cross-verifies legitimacy against official registries, links highlighted source citations for Human-in-the-Loop review, and exports to Google Sheets.
 
 ---
 
 ## Education & Military Service
-- **Bachelor of Economics and International Trading** — Hannam University, South Korea (Mar 2011 – Nov 2017)
+- **Bachelor of Economics and International Trade** — Hannam University, South Korea (Mar 2011 – Nov 2017)
 - **Assistant Drill Instructor** — 20th Division, Republic of Korea Army (Feb 2012 – Nov 2013)
   - Trained and mentored recruits with a focus on discipline, clear communication, and standardized execution under pressure.
 
 ---
 
-## Certifications & Technical Stack
-- **Certifications:**
-  - Google AI Professional Certificate
-  - Google Cloud Generative AI Leader Certification
+## Certifications & Additional
+- **Certification:** Google Cloud Generative AI Leader Certification (expires Nov 2029)
+- **Systems:** Microsoft Office, G Suite, AI Tools (Claude, ChatGPT, Gemini)
 - **AI & Rapid Prototyping Stack:** Gemini API (Structured Outputs, Flash), Google AI Studio, Claude Code, Next.js / React, Vite, GitHub, Vercel, Google Sheets `=AI()`
-- **Business & Enterprise Systems:** Microsoft Excel (Advanced Formulas, Pivot Tables, Data Modeling), Word, PowerPoint, Outlook, Notion, Windows Server
-- **Languages:** Bilingual in English and Korean
+- **Languages:** English (Fluent), Korean (Native)
 
 ---
 
