@@ -1,8 +1,9 @@
 "use client";
 
-import { Bot, LoaderCircle, RotateCcw, Send } from "lucide-react";
+import { Bot, LoaderCircle, RotateCcw, Send, Shuffle } from "lucide-react";
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { SPOTLIGHT_EVENT } from "@/components/ProjectActions";
+import starterPool from "@/data/starter-questions.json";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -10,13 +11,24 @@ const MAX_CHARS = 500; // matches the API's per-message cap
 const MAX_HISTORY = 12; // matches the API's conversation cap
 const SPOTLIGHT_MS = 1800;
 
-/** Short button labels; clicking sends the full question. */
-const SUGGESTIONS = [
-  { label: "20% time & 10% cost savings?", prompt: "How did Gunu reduce task time by 20% and labor costs by 10%?" },
-  { label: "Statement Lens overview", prompt: "Walk me through Statement Lens and its privacy design." },
-  { label: "Cross-team & SOP leadership", prompt: "How does Gunu handle cross-departmental workflows and SOPs?" },
-  { label: "Target roles & work style", prompt: "What roles and team culture is Gunu looking for?" },
-];
+/**
+ * Starter questions: 4 categories, one chip per category. Short labels on the
+ * buttons; clicking sends the full question.
+ */
+type Starter = { label: string; prompt: string };
+const STARTER_POOL: { category: string; items: Starter[] }[] = starterPool;
+/** Deterministic first pick so server and client render the same chips. */
+const DEFAULT_PICK = STARTER_POOL.map(() => 0);
+
+/** One random question per category, changing every category that can change. */
+function pickStarters(prev?: number[]): number[] {
+  return STARTER_POOL.map(({ items }, i) => {
+    if (items.length < 2) return 0;
+    let n = Math.floor(Math.random() * items.length);
+    if (prev && n === prev[i]) n = (n + 1 + Math.floor(Math.random() * (items.length - 1))) % items.length;
+    return n;
+  });
+}
 
 const GREETING: Msg = {
   role: "assistant",
@@ -95,6 +107,13 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [spotlight, setSpotlight] = useState(false);
+  const [starterPick, setStarterPick] = useState<number[]>(DEFAULT_PICK);
+  const starters = STARTER_POOL.map(({ category, items }, i) => ({ category, ...items[starterPick[i]] }));
+
+  // Shuffle after mount only, so the server-rendered HTML always matches the first client render.
+  useEffect(() => {
+    setStarterPick(pickStarters()); // eslint-disable-line react-hooks/set-state-in-effect
+  }, []);
   const scrollRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -268,24 +287,34 @@ export default function ChatPanel({ className = "" }: { className?: string }) {
         </div>
       </div>
 
-      {/* Starter prompts: always visible 2×2 grid pinned above the input */}
-      <div
-        role="group"
-        aria-label="Suggested questions"
-        className="grid shrink-0 grid-cols-2 gap-2 border-t border-neutral-300 bg-background px-4 py-2.5"
-      >
-        {SUGGESTIONS.map((s) => (
+      {/* Starter prompts: one per category, always visible, pinned above the input */}
+      <div className="shrink-0 border-t border-neutral-300 bg-background px-4 pt-1.5 pb-2.5">
+        <div className="mb-1.5 flex items-center justify-between">
+          <span className="text-[11px] font-semibold text-neutral-800">Suggested questions</span>
           <button
-            key={s.label}
             type="button"
-            title={s.prompt}
-            onClick={() => send(s.prompt)}
-            disabled={loading}
-            className="min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 py-2 text-left text-xs leading-snug font-medium text-black transition hover:border-black hover:bg-stone-100 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:hover:border-neutral-300"
+            onClick={() => setStarterPick((prev) => pickStarters(prev))}
+            aria-label="Shuffle suggested questions"
+            title="Shuffle questions"
+            className="inline-flex min-h-6 items-center gap-1 rounded-md px-1.5 text-[11px] font-semibold text-black hover:bg-stone-100"
           >
-            {s.label}
+            <Shuffle className="size-3.5" aria-hidden /> Shuffle
           </button>
-        ))}
+        </div>
+        <div role="group" aria-label="Suggested questions" className="grid grid-cols-2 gap-2">
+          {starters.map((s) => (
+            <button
+              key={s.category}
+              type="button"
+              title={s.prompt}
+              onClick={() => send(s.prompt)}
+              disabled={loading}
+              className="min-w-0 rounded-lg border border-neutral-300 bg-white px-2.5 py-2 text-left text-xs leading-snug font-medium text-black transition hover:border-black hover:bg-stone-100 disabled:cursor-not-allowed disabled:bg-stone-100 disabled:hover:border-neutral-300"
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Pinned input */}

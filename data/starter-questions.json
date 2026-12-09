@@ -1,0 +1,36 @@
+[
+  {
+    "category": "Operations & Leadership",
+    "items": [
+      { "label": "20% time & 10% cost savings", "prompt": "How did Gunu reduce workflow execution time by 20% and labor costs by 10%?" },
+      { "label": "Leading cross-functional teams", "prompt": "How did Gunu lead daily operations across Sales, Purchasing, Accounting, Design, and Warehouse teams?" },
+      { "label": "Purchasing & A/R write-offs", "prompt": "How does Gunu approach vendor management, purchasing, and AR write-off reduction?" },
+      { "label": "Target roles in NYC/NJ", "prompt": "What types of Operations or Business Process roles is Gunu targeting in NYC/NJ?" }
+    ]
+  },
+  {
+    "category": "B2B Workflow Automation",
+    "items": [
+      { "label": "PO Lens 3-way matching", "prompt": "How does PO Lens automate 3-way matching between purchase orders and vendor invoices?" },
+      { "label": "Page2Sheet registry checks", "prompt": "Walk me through how Page2Sheet extracts and verifies company registry data into Google Sheets." },
+      { "label": "Time savings for ops teams", "prompt": "How can Gunu's browser-to-sheet automation tools save time for a purchasing or ops team?" },
+      { "label": "AI guardrails vs. bad data", "prompt": "What guardrails did Gunu build into his AI tools to prevent hallucinations and bad data?" }
+    ]
+  },
+  {
+    "category": "AI Tools & Prototypes",
+    "items": [
+      { "label": "Statement Lens overview", "prompt": "What problem does Statement Lens solve for financial statement auditing?" },
+      { "label": "Paradox Maker & anti-scraping", "prompt": "How does Paradox Maker generate cross-domain ideas while protecting against scraping?" },
+      { "label": "How this chatbot stays grounded", "prompt": "How does Gunu's AI Assistant Chatbot stay grounded in his real resume and project records?" },
+      { "label": "Try a project, no API key", "prompt": "Which live project on gunukim.com can I test right now without an API key?" }
+    ]
+  },
+  {
+    "category": "Credentials & Availability",
+    "items": [
+      { "label": "AI certifications in practice", "prompt": "What AI certifications has Gunu earned, and how does he apply them in operations?" },
+      { "label": "Work authorization & availability", "prompt": "What is Gunu's work authorization status and availability for NYC/NJ roles?" }
+    ]
+  }
+]
