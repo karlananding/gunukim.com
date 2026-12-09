@@ -148,7 +148,7 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
           ) : (
             <>
               <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} h-11`}>
-                Launch app <ExternalLink className="size-4" />
+                {p.id === "page2sheet" ? "Watch Demo" : "Launch app"} <ExternalLink className="size-4" />
               </a>
               {/* Two buttons per card keep action rows aligned; a demo takes Source's slot (Source moves into Details). */}
               {p.demoUrl ? (
