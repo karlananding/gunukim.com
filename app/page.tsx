@@ -10,7 +10,6 @@ import {
   Mail,
   MapPin,
   MessageCircle,
-  MonitorPlay,
   Network,
   Phone,
   ShieldCheck,
@@ -147,21 +146,16 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
             <TrySidebarButton className={`${btnPrimary} h-11`} />
           ) : (
             <>
-              <a href={p.liveUrl} target="_blank" rel="noopener noreferrer" className={`${btnPrimary} h-11`}>
+              <a
+                href={p.id === "page2sheet" && p.demoUrl ? p.demoUrl : p.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${btnPrimary} h-11`}
+              >
                 {p.id === "page2sheet" ? "Watch Demo" : "Launch app"} <ExternalLink className="size-4" />
               </a>
-              {/* Two buttons per card keep action rows aligned; a demo takes Source's slot (Source moves into Details). */}
-              {p.demoUrl ? (
-                <a
-                  href={p.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Watch the ${p.title} demo video`}
-                  className={`${btnSecondary} h-11`}
-                >
-                  <MonitorPlay className="size-4" /> Watch demo
-                </a>
-              ) : (
+              {/* Demo cards link the demo from the primary button; their Source link sits in Details. */}
+              {!p.demoUrl && (
                 <a href={p.githubUrl} target="_blank" rel="noopener noreferrer" className={`${btnSecondary} h-11`}>
                   <Code className="size-4" /> Source
                 </a>
