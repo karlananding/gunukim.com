@@ -17,6 +17,8 @@ export type Project = {
   techStack: string[];
   competencies: string[];
   recruiterTestGuide: string[];
+  /** Workflow overview shown instead of a hands-on guide when visitors can't try the app directly. */
+  howItWorks?: string[];
 };
 
 export const projects: Project[] = projectsData;

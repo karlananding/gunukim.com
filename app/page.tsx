@@ -164,7 +164,7 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
           )}
         </div>
 
-        <ProjectDetails>
+        <ProjectDetails label={p.id === "page2sheet" ? "View Problem & How It Works" : undefined}>
           <p>
             <span className="font-semibold text-black">Problem: </span>
             {p.problemSolved}
@@ -210,6 +210,20 @@ function LiveAppCard({ p, embeddable }: { p: Project; embeddable: boolean }) {
                   <li key={s}>{s}</li>
                 ))}
               </ol>
+            </div>
+          )}
+
+          {p.howItWorks && p.howItWorks.length > 0 && (
+            <div className="rounded-xl border border-neutral-300 bg-background p-3">
+              <h4 className="text-xs font-semibold uppercase tracking-wide text-black">How It Works (HITL Workflow)</h4>
+              <ul className="mt-2 space-y-1 text-neutral-900">
+                {p.howItWorks.map((s) => (
+                  <li key={s} className="flex gap-2">
+                    <span aria-hidden className="text-accent">•</span>
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
 

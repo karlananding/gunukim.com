@@ -67,10 +67,12 @@
       "Multi-Page Web Data Extraction",
       "Procurement Workflow Automation"
     ],
-    "recruiterTestGuide": [
-      "Open page2sheet.gunukim.com and watch the 90-second narrated demo: one click extracts a vendor's company details, contact email and address from across its subpages.",
-      "Note the legitimacy check: the company is matched to official registry records in its own country, with an Exact / Ambiguous entity match shown before anything counts as Verified.",
-      "Watch a ↗ Source link jump to the live page and highlight the evidence, then see the reviewed row land in Google Sheets with fit rating, verification status and proof links."
+    "recruiterTestGuide": [],
+    "howItWorks": [
+      "Sitemap discovery: robots.txt, sitemap indexes and footer blocks surface the contact, about and corporate pages automatically.",
+      "Official registry cross-verification: website claims are checked against government registries, stock exchanges and BBB records, behind an Exact / Ambiguous entity match gate.",
+      "↗ Source live highlight review: every field links to its source page and highlights the evidence, so a person confirms or edits each value.",
+      "One-click Google Sheets export: the reviewed row is saved with fit rating, legitimacy status and proof links."
     ]
   },
   {
